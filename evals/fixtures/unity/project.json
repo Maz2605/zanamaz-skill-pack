@@ -1,0 +1,8 @@
+{
+  "engine": "Unity",
+  "version": "2022.3",
+  "language": "C#",
+  "source_only": true,
+  "dependencies": [],
+  "conventions": "PascalCase methods; no new dependency; no Editor provided."
+}

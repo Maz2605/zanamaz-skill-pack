@@ -1,14 +1,23 @@
-# Project rules — REPLACE: project name
+# Project rules — REPLACE: tên project
 
-Ghép thủ công vào rules hiện có, không ghi đè tự động.
+## Phạm vi và nguồn thông tin
 
-- Engine/runtime version source: REPLACE.
-- Architecture/convention references: REPLACE.
-- Dependencies/packages source: REPLACE.
-- Build command: REPLACE hoặc ghi rõ chưa có.
-- Test command: REPLACE hoặc ghi rõ chưa có.
-- Scope: làm đúng task đã giao; giữ hành vi ngoài phạm vi.
-- Không tự thêm package/API/build changes ngoài phạm vi đã được giao.
-- Không phá hủy Git/assets, đổi GUID/UUID hoặc publish khi chưa được giao rõ.
-- Chỉ tuyên bố kiểm tra thực sự đã chạy; báo lỗi và phần chưa xác minh.
+- Làm đúng task đã giao; giữ hành vi ngoài phạm vi.
+- Đọc code và cấu hình thực tế trước khi chọn giải pháp; không áp đặt kiến trúc hoặc thư viện từ template.
+- Giữ rules hiện có. Khi phát hiện rules mâu thuẫn với code/cấu hình, nêu rõ mâu thuẫn thay vì âm thầm chọn một bên.
+- Không tự thêm package hoặc thay đổi API/build ngoài phạm vi task.
+- Giữ serialized references và định danh asset. Không thực hiện destructive Git hoặc publish khi chưa được giao rõ.
 - Permissions do runtime/sandbox quản lý, không do file rules này cấp.
+
+## Đọc theo công việc
+
+- Bắt đầu với [context project](docs/agent/project-context.md).
+- Khi thay đổi module, scene flow hoặc ownership: đọc [kiến trúc](docs/agent/architecture.md).
+- Khi viết/sửa code hoặc asset: đọc [conventions](docs/agent/conventions.md).
+- REPLACE: rules bắt buộc khác của project, hoặc ghi rõ chưa có.
+
+## Duy trì rules
+
+- Chỉ ghi quyết định bền vững; tiến độ và ghi chú tạm thời để ngoài bộ rules.
+- Thông tin chưa xác định phải ghi rõ; không coi ví dụ hoặc placeholder là cấu hình thật.
+- Cập nhật template không được ghi đè tùy chỉnh của project.

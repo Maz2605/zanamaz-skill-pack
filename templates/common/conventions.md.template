@@ -1,0 +1,24 @@
+# Conventions — REPLACE: tên project
+
+Ưu tiên convention đang được project áp dụng; ghi ngoại lệ cụ thể thay vì đưa quy tắc mẫu vào như sự thật.
+
+## Code
+
+- Naming, namespace/module và bố trí file: REPLACE; dẫn file tiêu biểu.
+- Visibility và public API: REPLACE.
+- Dependency injection/service access: REPLACE hoặc ghi chưa có quy ước riêng.
+- Event subscription/unsubscription và ownership: REPLACE.
+- Async, cancellation, timer/tween cleanup: REPLACE theo thư viện thực tế.
+- Error handling và logging: REPLACE.
+
+## Data và assets
+
+- Data/configuration, validation và schema migration: REPLACE hoặc ghi chưa có.
+- Naming và vị trí scene/prefab/resource: REPLACE.
+- Quy tắc giữ định danh và serialized references khi di chuyển/đổi tên asset: REPLACE.
+- Generated/vendor files không chỉnh trực tiếp: REPLACE bằng đường dẫn hoặc ghi chưa có.
+
+## Ngoại lệ và phần chưa rõ
+
+- Ngoại lệ được chấp nhận và lý do: REPLACE hoặc ghi chưa có.
+- Phần chưa xác định: REPLACE hoặc ghi không có mục đã biết.

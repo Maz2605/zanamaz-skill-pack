@@ -4,7 +4,7 @@
 
 | Runtime | Manifest | Discovery |
 |---|---|---|
-| Codex | root plugin.json, portable schema 1.0.0 | root skills/ |
+| Codex | root plugin.json và .codex-plugin/plugin.json compatibility | root skills/ |
 | Claude Code | .claude-plugin/plugin.json | root skills/ |
 | Gemini CLI | gemini-extension.json | root skills/ |
 
@@ -15,7 +15,13 @@ Nguồn: [Codex package/marketplace](https://developers.openai.com/plugins/build
 
 Một source skill → ba package nguyên byte → checksum → output. Tên production là
 game-agent-toolkit; tên fixture là game-agent-toolkit-fixture. Manifest dùng name,
-version, description; Codex thêm schema URL. Không có MCP, hooks hoặc credentials.
+version, description; Codex thêm schema URL, author/repository/keywords và
+extensions.com.openai.interface. Overlay compatibility giữ cùng identity, interface
+và skills: ./skills/. Không có MCP, hooks hoặc credentials.
+
+Source checkout cũng có hai manifest và .agents/plugins/marketplace.json trỏ ./.
+Generated distribution giữ plugins/codex như trước. Tests đối chiếu metadata source,
+package, ZIP và distribution để tránh lệch phiên bản.
 
 Thư mục distribution có Gemini ở root; plugins/codex và plugins/claude; catalog
 Codex .agents/plugins/marketplace.json; catalog Claude .claude-plugin/marketplace.json.

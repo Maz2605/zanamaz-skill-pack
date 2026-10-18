@@ -8,11 +8,16 @@ def invoke(project, *args):
     return subprocess.run([sys.executable, "-m", "game_agent_toolkit", "--project", str(project), *args], capture_output=True, text=True)
 
 
-def test_empty_validation_and_build_failure(project):
-    result = invoke(project, "validate")
+def test_empty_validation_and_build_failure(project, tmp_path):
+    # Exercise the empty-source contract independently of authored skills.
+    import shutil
+    empty_project = tmp_path / "empty-project"
+    (empty_project / "skills").mkdir(parents=True)
+    shutil.copyfile(project / "pyproject.toml", empty_project / "pyproject.toml")
+    result = invoke(empty_project, "validate")
     assert result.returncode == 0, result.stderr
     assert json.loads(result.stdout)["skill_count"] == 0
-    assert invoke(project, "build").returncode == 1
+    assert invoke(empty_project, "build").returncode == 1
 
 
 def test_fixture_options_are_required_and_json_report(project, tmp_path):

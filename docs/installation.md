@@ -3,10 +3,9 @@
 Repository: [Maz2605/zanamaz-skill-pack](https://github.com/Maz2605/zanamaz-skill-pack).
 Tên repository khác tên package/plugin `game-agent-toolkit`; các lệnh cài dùng tên plugin.
 
-Hiện toolkit chưa có release production hoặc skill thật. Ref `dist-v0.1.1` bên dưới
-là **ví dụ cho bản phân phối cần xuất bản**, không phải tag cài production đã xác minh.
-Kiểm tra [Releases](https://github.com/Maz2605/zanamaz-skill-pack/releases)
-và chọn dist tag thực tế trước khi chạy lệnh cài plugin.
+Phiên bản 1.1.0 có 9 workflow skills. Dùng ref `dist-v1.1.0` để ghim bản phân phối;
+xem [release notes và giới hạn](releases/1.1.0.md). Kiểm tra tag và assets tại
+[Releases](https://github.com/Maz2605/zanamaz-skill-pack/releases) trước khi cài.
 Không cài fixture để làm game. Private repo cần quyền Git sẵn có; không nhúng token vào URL.
 
 ## Người phát triển
@@ -26,13 +25,13 @@ Build thật cần skill thật; ví dụ fixture có trong README.
 
 ## Người sử dụng — cài từ Git
 
-Chỉ dùng khi source đã được build và xuất bản vào tag **dist-v0.1.1** theo runbook.
-Không đăng ký nhánh main làm nguồn cài: main không chứa output build.
+Dùng tag **dist-v1.1.0** cho distribution đã sinh. Riêng Codex có thể đăng ký source
+trên main qua marketplace root mới; dùng source tag v1.1.0 để ghim nội dung.
 
 ### Codex
 
 ```powershell
-codex plugin marketplace add https://github.com/Maz2605/zanamaz-skill-pack.git --ref dist-v0.1.1
+codex plugin marketplace add https://github.com/Maz2605/zanamaz-skill-pack.git --ref dist-v1.1.0
 codex plugin add game-agent-toolkit@game-agent-toolkit
 codex plugin list
 ```
@@ -47,7 +46,7 @@ Khởi động chat mới và kiểm tra danh sách skill. Có thể cần refre
 Trong Claude Code, đăng ký marketplace từ ref đã chọn:
 
 ```text
-/plugin marketplace add https://github.com/Maz2605/zanamaz-skill-pack.git#dist-v0.1.1
+/plugin marketplace add https://github.com/Maz2605/zanamaz-skill-pack.git#dist-v1.1.0
 /plugin install game-agent-toolkit@game-agent-toolkit
 ```
 
@@ -59,7 +58,7 @@ component inventory, sau đó gọi skill theo namespace runtime hiển thị.
 ### Gemini CLI
 
 ```powershell
-gemini extensions install https://github.com/Maz2605/zanamaz-skill-pack.git --ref dist-v0.1.1
+gemini extensions install https://github.com/Maz2605/zanamaz-skill-pack.git --ref dist-v1.1.0
 gemini extensions list
 ```
 
@@ -70,7 +69,7 @@ Giữ confirmation mặc định, không dùng --consent hoặc --auto-update tr
 Đây cũng là đường dự phòng nếu một runtime không hỗ trợ cú pháp remote/ref mong muốn:
 
 ```powershell
-git clone --branch dist-v0.1.1 https://github.com/Maz2605/zanamaz-skill-pack.git toolkit-installed
+git clone --branch dist-v1.1.0 https://github.com/Maz2605/zanamaz-skill-pack.git toolkit-installed
 codex plugin marketplace add ./toolkit-installed
 claude plugin marketplace add ./toolkit-installed
 claude plugin install game-agent-toolkit@game-agent-toolkit
@@ -96,12 +95,12 @@ Toolkit và Superpowers là hai bộ skill độc lập:
 
 | Thành phần | Vai trò |
 |---|---|
-| Game Agent Toolkit | Kiểm tra/đóng gói skill; nội dung chuyên môn game sẽ được bổ sung trong skills/ |
+| Game Agent Toolkit | 9 workflow chuyên môn game và kiến thức Unity/Cocos, cùng công cụ đóng gói |
 | Superpowers | Quy trình brainstorming, planning, debugging, TDD và review |
 | Rules của game | Convention, phiên bản engine/package và lệnh kiểm tra của project |
 
 Toolkit không chứa bản sao Superpowers, không tự cài và không yêu cầu dependency này
-để validate/build. Các skill chuyên môn sau này cần nêu rõ dependency nếu có.
+để validate/build. Các skill có bridge tùy chọn và workflow nội bộ khi thiếu dependency.
 
 Người dùng không phải clone hai repo thủ công. Cài toolkit từ nguồn phân phối;
 nếu muốn dùng thêm Superpowers thì cài plugin đó một lần cho runtime tương ứng,

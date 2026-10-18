@@ -8,8 +8,9 @@ Base project cho thư viện skill dùng chung với **Codex, Claude Code và Ge
 Một nguồn nội dung trong `skills/`, các package và catalog được sinh tự động.
 Tên package Python/plugin hiện tại là `game-agent-toolkit`; CLI là `gat`.
 
-**Chưa có skill chuyên môn hoặc release production.** Fixture chỉ kiểm tra đóng gói; không cài
-hoặc phát hành fixture như một bộ skill làm game. Chưa chọn license nguồn mở.
+**Phiên bản 1.1.0 gồm 9 skill chuyên môn.** Unity C# và Cocos
+Creator TypeScript: [catalog](skills/README.md), [cách dùng](docs/usage.md).
+Fixture chỉ kiểm tra đóng gói; không phát hành fixture như bộ skill làm game. Chưa chọn license nguồn mở.
 
 ## Bắt đầu phát triển
 
@@ -28,7 +29,7 @@ uv run pytest
 hoặc cài đủ ba agent để chạy validator, tests và build.
 Build/validate không truy cập mạng; lần setup môi trường có thể cần mạng.
 
-## Thử pipeline khi chưa có skill thật
+## Kiểm tra riêng pipeline bằng fixture
 
 ```powershell
 uv run gat build --target all --fixture-mode --skills-root tests/fixtures/valid --output artifacts/packages
@@ -40,7 +41,7 @@ Smoke là **preflight chỉ đọc**, không cài plugin hoặc gọi model. Run
 exit code 2; `not-run` không phải bằng chứng cài đặt/discovery/invocation thành công.
 Output fixture có tên gói `game-agent-toolkit-fixture` và cảnh báo rõ ràng.
 
-## Khi có skill thật
+## Build các skill thật
 
 Thêm thư mục skill theo [hợp đồng](docs/skill-guidelines.md), rồi:
 
@@ -58,7 +59,12 @@ build thật sẽ báo lỗi. `dist/packages` chứa ba package và ZIP;
 
 Cài package vào runtime phù hợp, mở project game rồi yêu cầu agent thực hiện task.
 Rules của game được áp dụng riêng từ templates; không copy toàn bộ toolkit vào game.
-Hiện chưa có skill làm game để sử dụng thực tế.
+Chọn game-dev hoặc gọi trực tiếp theo catalog. Xem [release notes 1.1.0](docs/releases/1.1.0.md)
+và giới hạn kiểm chứng; phiên bản phát hành không phải chứng nhận Editor/device hoặc tiết kiệm token.
+
+Codex có thể dùng trực tiếp source checkout qua `.agents/plugins/marketplace.json`.
+`plugin.json` chứa metadata portable; `.codex-plugin/plugin.json` cung cấp định dạng
+tương thích như Superpowers. Các bản ZIP sinh ra chứa cả hai manifest.
 
 **Superpowers là tùy chọn**, cung cấp quy trình planning/debugging/review và được
 cài một lần cho runtime bạn dùng; toolkit không đóng gói kèm hoặc tự cài nó.
@@ -71,6 +77,8 @@ Xem [cài đặt và Superpowers](docs/installation.md#superpowers-tùy-chọn).
 - [Quy trình phân phối Git](docs/release-process.md)
 - [Permissions](docs/permissions.md)
 - [Bằng chứng kiểm tra và giới hạn](docs/verification.md)
+- [Template rules Unity/Cocos](templates/README.md)
+- [Evaluation chuyên môn](evals/README.md)
 
 ## Windows trong môi trường sandbox
 

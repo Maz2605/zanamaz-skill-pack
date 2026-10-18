@@ -1,0 +1,29 @@
+# Kiến trúc — REPLACE: tên project
+
+Mô tả cấu trúc đang có; tách rõ đề xuất chưa được áp dụng.
+
+## Entry points và luồng chính
+
+- Bootstrap/entry point: REPLACE bằng đường dẫn và trách nhiệm.
+- Scene và game-state flow: REPLACE.
+- Khởi tạo và kết thúc một màn chơi/session: REPLACE.
+
+## Module boundaries
+
+| Module / đường dẫn | Trách nhiệm | Được phụ thuộc vào | Giao tiếp công khai |
+|---|---|---|---|
+| REPLACE | REPLACE | REPLACE | REPLACE |
+
+## Data flow và ownership
+
+- Nơi khai báo data/config và nơi xử lý logic: REPLACE.
+- Nguồn sự thật của state: REPLACE.
+- Ownership và lifetime của service, object/node và tài nguyên: REPLACE.
+- Event/message flow và nơi cleanup: REPLACE.
+- Save schema và nơi lưu dữ liệu, nếu có: REPLACE hoặc ghi chưa có.
+
+## Ràng buộc kiến trúc
+
+- Quyết định cần giữ và lý do: REPLACE.
+- Vùng legacy hoặc ngoại lệ đang tồn tại: REPLACE hoặc ghi chưa có.
+- Phần chưa xác định: REPLACE hoặc ghi không có mục đã biết.

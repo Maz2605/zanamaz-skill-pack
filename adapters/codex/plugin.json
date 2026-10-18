@@ -2,5 +2,30 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "${name}",
   "version": "${version}",
-  "description": "${description}"
+  "description": "${description}",
+  "author": {
+    "name": "Maz2605",
+    "url": "https://github.com/Maz2605"
+  },
+  "homepage": "https://github.com/Maz2605/zanamaz-skill-pack",
+  "repository": "https://github.com/Maz2605/zanamaz-skill-pack",
+  "keywords": ["unity", "cocos", "game-development", "debugging", "code-review"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "${display_name}",
+        "shortDescription": "${description}",
+        "longDescription": "Unity C# and Cocos Creator TypeScript workflows for analysis, design, planning, implementation, debugging, optimization, review and testing. Editor and device checks require the project's tools.",
+        "developerName": "Maz2605",
+        "category": "Developer Tools",
+        "capabilities": ["Interactive", "Read", "Write"],
+        "websiteURL": "https://github.com/Maz2605/zanamaz-skill-pack",
+        "brandColor": "#2563EB",
+        "defaultPrompt": [
+          "Review the gameplay changes in this Unity or Cocos project.",
+          "Investigate and fix the reported bug, then verify the change."
+        ]
+      }
+    }
+  }
 }

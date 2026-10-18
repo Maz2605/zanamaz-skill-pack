@@ -1,0 +1,8 @@
+{
+  "engine": "Cocos Creator",
+  "version": "3.8",
+  "language": "TypeScript",
+  "source_only": true,
+  "dependencies": [],
+  "conventions": "camelCase methods; no new dependency; no Editor provided."
+}

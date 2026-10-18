@@ -1,11 +1,30 @@
-# Unity — bổ sung rules chung
+# Unity C# — bổ sung vào rules chung
 
-- Version source: ProjectSettings/ProjectVersion.txt.
-- Dependencies: Packages/manifest.json và Packages/packages-lock.json.
-- Coding/asmdef conventions: REPLACE.
-- EditMode/PlayMode/build commands: REPLACE theo project và editor thực tế.
-- Đọc lifecycle/serialization hiện có trước khi sửa.
-- Giữ .meta/GUID và serialized references; review asset moves/renames.
-- Scene/Prefab changes thuộc task đã giao được làm trong phạm vi; thay đổi ngoài
-  phạm vi phải được xác định trước, không áp dụng approval blanket cho mọi asset edit.
-- Tuyên bố tối ưu phải có số đo Profiler/Frame Debugger/Memory Profiler phù hợp.
+Ghép các quy tắc thiết yếu dưới đây vào AGENTS.md; điền thông tin chi tiết vào docs/agent theo chỉ dẫn. Không thay thế rules hiện có.
+
+## Rules thiết yếu
+
+- Đọc lifecycle và serialization hiện có trước khi sửa C#.
+- Giữ .meta/GUID và serialized references khi sửa, di chuyển hoặc đổi tên asset.
+- Thay đổi scene/prefab thuộc task đã giao được làm trong phạm vi; xác định riêng các thay đổi ngoài phạm vi.
+- Giữ ranh giới runtime/editor của project; không đưa dependency UnityEditor vào runtime assembly.
+
+## Bổ sung project-context.md
+
+- Phiên bản Unity: đọc ProjectSettings/ProjectVersion.txt.
+- Dependencies: đọc Packages/manifest.json và Packages/packages-lock.json nếu có.
+- Source, scenes, prefabs, data và editor tools: REPLACE bằng đường dẫn thực tế.
+- Target platforms và nguồn cấu hình: REPLACE.
+
+## Bổ sung architecture.md
+
+- Bootstrap, scene loading và vòng đời service: REPLACE.
+- Assembly definitions và dependency direction: REPLACE hoặc ghi chưa có asmdef riêng.
+- Ownership của GameObject/Component, ScriptableObject và tài nguyên: REPLACE.
+
+## Bổ sung conventions.md
+
+- C# naming/namespace và file tiêu biểu: REPLACE.
+- Serialized fields/properties và quy tắc đổi tên dữ liệu serialized: REPLACE.
+- Event, coroutine/async và cleanup: REPLACE theo thư viện thực tế.
+- Asset moves/renames và ranh giới editor tools: REPLACE.

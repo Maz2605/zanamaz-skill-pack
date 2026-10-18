@@ -1,4 +1,4 @@
-name: Validate and package fixtures
+name: Validate and package skills and fixtures
 on: [push, pull_request]
 permissions:
   contents: read
@@ -20,8 +20,15 @@ jobs:
       - run: uv run pytest
       - run: uv run gat build --target all --fixture-mode --skills-root tests/fixtures/valid --output artifacts/packages
       - run: uv run gat distribution --fixture-mode --skills-root tests/fixtures/valid --output artifacts/distribution
+      - run: uv run gat build --target all --output artifacts/skill-pack-v1.1/packages
+      - run: uv run gat distribution --publisher Maz2605 --output artifacts/skill-pack-v1.1/distribution
       - uses: actions/upload-artifact@v4
         with:
           name: fixture-packages-${{ matrix.os }}
           path: artifacts/packages/
+          include-hidden-files: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: authored-packages-${{ matrix.os }}
+          path: artifacts/skill-pack-v1.1/
           include-hidden-files: true

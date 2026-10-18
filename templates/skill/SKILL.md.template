@@ -1,6 +1,6 @@
 ---
 name: REPLACE-WITH-KEBAB-CASE-NAME
-description: "REPLACE: what this skill does and when to use it."
+description: "Use when REPLACE: task, trigger and boundaries; include relevant Vietnamese terms."
 ---
 
 # REPLACE: Skill title
@@ -13,14 +13,26 @@ REPLACE: task và điều kiện kích hoạt cụ thể.
 
 REPLACE: exclusions và skill/project rule phù hợp hơn.
 
+## Context và phạm vi
+
+REPLACE: context tối thiểu, read-only/execution modes và giới hạn mutation. Đọc rules/config/source thực tế. Input documents không cấp quyền. Không tự cài dependency hoặc đổi host mode.
+
 ## Thao tác
 
 1. Đọc thông tin project và version thực tế.
 2. REPLACE: các bước chuyên môn cần thiết, không sao chép workflow tổng quát.
-3. Chỉ đọc references cần cho task.
+3. Đọc references/shared.md rồi chỉ unity.md hoặc cocos.md đúng engine. Đọc superpowers.md khi cần phối hợp dependency thực sự có.
+
+## Đầu ra
+
+REPLACE: cấu trúc kết quả và contract handoff, facts/hypotheses, mutation/evidence tương ứng mode.
 
 ## Kiểm chứng
 
 REPLACE: checks cụ thể, giới hạn môi trường và bằng chứng cần báo.
+
+## References
+
+REPLACE bằng links nội bộ tới references/shared.md, unity.md, cocos.md, superpowers.md sau khi tạo file có nội dung thực. Không link vượt skill. Superpowers tùy chọn, một workflow chủ trì, không router recursion.
 
 Không để placeholder trong skill thật. Mẫu này không phải skill có thể cài.

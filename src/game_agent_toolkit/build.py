@@ -60,17 +60,38 @@ def _manifest(project, target, report):
     else:
         text = resources.files("game_agent_toolkit").joinpath("adapters", target, filename).read_text(encoding="utf-8")
     manifest = json.loads(text)
-    values = {"${name}": "game-agent-toolkit-fixture" if report["fixture_mode"] else "game-agent-toolkit", "${version}": report["version"], "${description}": "Packaging fixture only. Do not publish." if report["fixture_mode"] else "Shared game development skills for coding agents."}
-    rendered = {key: values.get(value, value) if isinstance(value, str) else value for key, value in manifest.items()}
-    expected_keys = {"name", "version", "description"} | ({"$schema"} if target == "codex" else set())
-    if set(rendered) != expected_keys or any(not isinstance(value, str) or not value or "${" in value for value in rendered.values()):
+    values = {"${name}": "game-agent-toolkit-fixture" if report["fixture_mode"] else "game-agent-toolkit", "${version}": report["version"], "${description}": "Packaging fixture only. Do not publish." if report["fixture_mode"] else "Shared game development skills for coding agents.", "${display_name}": "Game Agent Toolkit Fixture" if report["fixture_mode"] else "Game Agent Toolkit"}
+    def render(value):
+        if isinstance(value, dict):
+            return {key: render(item) for key, item in value.items()}
+        if isinstance(value, list):
+            return [render(item) for item in value]
+        return values.get(value, value) if isinstance(value, str) else value
+    rendered = render(manifest)
+    required = {"name", "version", "description"} | ({"$schema"} if target == "codex" else set())
+    optional = {"author", "homepage", "repository", "keywords", "extensions"} if target == "codex" else set()
+    if not required <= set(rendered) or set(rendered) - required - optional or any(not isinstance(rendered[key], str) or not rendered[key] for key in required) or "${" in json.dumps(rendered):
         raise BuildError(f"Invalid minimal {target} manifest")
+    if target == "codex" and "extensions" in rendered:
+        extension = rendered["extensions"]
+        if not isinstance(extension, dict) or not isinstance(extension.get("com.openai"), dict) or not isinstance(extension["com.openai"].get("interface"), dict):
+            raise BuildError("Invalid Codex interface metadata")
     return rendered
+
+
+def codex_compatibility(manifest):
+    """Legacy Codex hosts use this overlay; portable identity stays canonical."""
+    compat = {key: value for key, value in manifest.items() if key not in {"$schema", "extensions"}}
+    compat["skills"] = "./skills/"
+    compat.update(manifest.get("extensions", {}).get("com.openai", {}))
+    return compat
 
 
 def _package(project, target, destination, skills, report):
     manifest = _manifest(project, target, report)
     write_json(destination / MANIFESTS[target], manifest)
+    if target == "codex":
+        write_json(destination / ".codex-plugin/plugin.json", codex_compatibility(manifest))
     for skill in skills:
         for key, path in sorted(skill.files.items()):
             output = destination / "skills" / skill.name / key
@@ -87,6 +108,10 @@ def _verify(package, report, target):
     expected_name = "game-agent-toolkit-fixture" if report["fixture_mode"] else "game-agent-toolkit"
     if manifest.get("name") != expected_name or manifest.get("version") != report["version"]:
         raise BuildError(f"{target}: manifest identity mismatch")
+    if target == "codex":
+        overlay = json.loads((package / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
+        if overlay != codex_compatibility(manifest):
+            raise BuildError("codex: compatibility manifest differs from portable metadata")
     actual = {path.relative_to(package / "skills").as_posix(): hashlib.sha256(path.read_bytes()).hexdigest() for path in sorted((package / "skills").rglob("*")) if path.is_file()}
     if actual != report["checksums"]:
         raise BuildError(f"{target}: packaged content differs from validated source")
@@ -140,7 +165,7 @@ def distribution(project, skills_root, output, *, fixture_mode=False, publisher=
         _package(project, "gemini", stage, skills, report)
         for runtime in ("codex", "claude"):
             _package(project, runtime, stage / "plugins" / runtime, skills, report)
-        codex = {"name": name, "plugins": [{"name": name, "source": {"source": "local", "path": "./plugins/codex"}, "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}, "category": "Productivity"}]}
+        codex = {"name": name, "interface": {"displayName": "Game Agent Toolkit Fixture" if fixture_mode else "Game Agent Toolkit"}, "plugins": [{"name": name, "source": {"source": "local", "path": "./plugins/codex"}, "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}, "category": "Productivity"}]}
         claude = {"name": name, "owner": {"name": publisher}, "plugins": [{"name": name, "source": "./plugins/claude"}]}
         write_json(stage / ".agents/plugins/marketplace.json", codex)
         write_json(stage / ".claude-plugin/marketplace.json", claude)

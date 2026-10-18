@@ -1,0 +1,27 @@
+# Context — REPLACE: tên project
+
+## Thông tin project
+
+- Mục đích và loại game: REPLACE.
+- Engine và phiên bản: REPLACE; ghi đường dẫn cấu hình làm căn cứ.
+- Ngôn ngữ và phiên bản/cấu hình liên quan: REPLACE.
+- Nền tảng đích: REPLACE; phân biệt đã xác nhận và dự kiến.
+- Dependencies và nguồn cấu hình: REPLACE.
+
+## Bản đồ thư mục
+
+| Đường dẫn | Trách nhiệm |
+|---|---|
+| REPLACE | Source gameplay |
+| REPLACE | Scenes/prefabs và assets |
+| REPLACE | Data/configuration |
+| REPLACE | Editor tools |
+| REPLACE | Generated/vendor code; giới hạn chỉnh sửa |
+
+## Nguồn thông tin và phần chưa rõ
+
+- Tài liệu nguồn: REPLACE bằng đường dẫn thực tế.
+- Quyết định do người phụ trách xác nhận: REPLACE hoặc ghi chưa có.
+- Chưa xác định: REPLACE hoặc ghi không có mục đã biết.
+
+Không suy phiên bản, nền tảng hoặc dependency chỉ từ tên thư mục. Mỗi thông tin quan trọng cần có nguồn cấu hình/tài liệu hoặc xác nhận của người phụ trách.

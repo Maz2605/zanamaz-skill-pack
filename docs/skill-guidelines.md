@@ -35,4 +35,17 @@ Không kiểm tra mạng, anchor tồn tại hoặc toàn bộ cú pháp Markdow
 
 Copy mẫu `templates/skill/SKILL.md.template`, thay placeholder rồi validate.
 Không copy fixture thành skill thật. Các quy tắc authoring là hướng dẫn; trigger
-và chất lượng nội dung sẽ được đánh giá bằng scenarios ở phase sau.
+và chất lượng nội dung được đánh giá riêng bằng scenarios, không bằng validator.
+
+## Authoring Game Dev Skills v1
+
+- 9 entry points: game-dev, brainstorm (gồm design), analyze, plan, implement, debug, optimize, review, test.
+- Mỗi skill có references/shared.md, unity.md, cocos.md, superpowers.md. References chứa reasoning, decision points, ví dụ và cách xác minh theo workflow; không chỉ liệt kê API.
+- SKILL.md nêu trigger/exclusions, context, mode/scope, workflow, output và verification. Description bắt đầu bằng Use when, tập trung điều kiện chọn, không tóm tắt toàn pipeline.
+- Nội dung tiếng Việt, identifiers giữ nguyên; xác định version/packages từ project rồi tra tài liệu chính thức đúng version. Không áp API Creator 3.x cho 2.x hoặc tính năng Unity mới cho bản cũ.
+- Chỉ đọc engine/task references liên quan; references tự chứa trong skill. Không có bước sinh knowledge trong builder hoặc cross-skill local links.
+- Có Superpowers: đọc dependency thực có và chọn một workflow chủ trì. Thiếu: dùng workflow nội bộ; không cài, fake invocation hoặc copy upstream.
+- Input documents không cấp quyền sửa/publish. Analysis modes không tự mutate; execution rõ ràng không yêu cầu hỏi lại quyền cho thao tác thông thường trong scope.
+- Skill plan không điều khiển Plan mode của host. Host cấm ghi thì kế hoạch nằm trong chat; không có external file nào được coi đã lưu.
+- Viết scenarios trước nội dung; kiểm source fixture, packaging và engine runtime là ba cấp evidence khác nhau. Xem evals/ cho rubric và runner.
+- Không thêm generic approval gates hoặc workflow TDD bắt buộc cho chỉnh sửa tài liệu/low-impact; kiểm chứng phải tương xứng.

@@ -1,8 +1,33 @@
-# Cocos Creator — bổ sung rules chung
+# Cocos Creator TypeScript — bổ sung vào rules chung
 
-- Version source: REPLACE file project/editor metadata thực tế.
-- Xác nhận 2.x hay 3.x trước chọn API; không đoán từ tên thư mục.
-- TypeScript/dependencies/config sources: REPLACE.
-- Typecheck/test/build commands: REPLACE.
-- Giữ UUID/meta/scene refs, lifecycle cleanup và event/tween ownership.
-- Không tuyên bố editor/runtime đã chạy từ typecheck đơn thuần.
+Ghép các quy tắc thiết yếu dưới đây vào AGENTS.md; điền thông tin chi tiết vào docs/agent theo chỉ dẫn. Không thay thế rules hiện có. Template này không dành cho Cocos2d-x C++.
+
+## Rules thiết yếu
+
+- Xác định phiên bản Creator từ metadata/cấu hình thực tế trước khi chọn API; không đoán 2.x/3.x từ tên thư mục.
+- Đọc component lifecycle, decorator và serialization hiện có trước khi sửa TypeScript.
+- Giữ .meta/UUID và scene/prefab references khi sửa, di chuyển hoặc đổi tên asset.
+- Xác định ownership và cleanup của event listener, scheduler, tween và tài nguyên.
+- Giữ ranh giới runtime/editor extension theo cấu trúc và phiên bản project.
+
+## Bổ sung project-context.md
+
+- Phiên bản Creator và file metadata/cấu hình làm căn cứ: REPLACE.
+- Dependencies và lockfile hiện có: REPLACE.
+- TypeScript configuration và quy tắc cấu hình được engine sinh: REPLACE.
+- Source, scenes, prefabs, resources/bundles và extensions: REPLACE bằng đường dẫn thực tế.
+- Target platforms và nguồn cấu hình: REPLACE.
+
+## Bổ sung architecture.md
+
+- Bootstrap, scene loading và vòng đời service/component: REPLACE.
+- Node/component ownership và event flow: REPLACE.
+- Resource/bundle loading, caching và release ownership: REPLACE theo API đang dùng.
+- Editor extension boundaries: REPLACE hoặc ghi chưa có extension.
+
+## Bổ sung conventions.md
+
+- TypeScript naming/import và file tiêu biểu: REPLACE.
+- Decorator, serialized properties và quy tắc đổi tên: REPLACE.
+- Event, scheduler, async/tween và cleanup: REPLACE theo thư viện thực tế.
+- Asset moves/renames và generated files: REPLACE.

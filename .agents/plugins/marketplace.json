@@ -1,0 +1,20 @@
+{
+  "name": "game-agent-toolkit",
+  "interface": {
+    "displayName": "Game Agent Toolkit"
+  },
+  "plugins": [
+    {
+      "name": "game-agent-toolkit",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

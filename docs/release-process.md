@@ -58,11 +58,13 @@ checksums skill. `.gitattributes` sinh `* -text` để Git không đổi bytes d
 
 ## CI và artifacts
 
-validate.yml chạy Windows/Ubuntu: lockfile sync, tests, validate và build fixture.
+validate.yml chạy Windows/Ubuntu: lockfile sync, tests, validate, build fixture và skill thật; upload artifacts.
 distribution.yml là workflow_dispatch: validate/tests, sinh package/distribution
 và upload artifact. Mặc định fixture mode; build thật cần source không rỗng và owner thật.
-Không workflow nào có quyền push hoặc tạo release. Artifact là đầu vào để review,
-không phải bằng chứng runtime đã được cài.
+release.yml chạy khi push tag vVERSION: kiểm tra tag/version, validate/tests,
+build packages/distribution và tạo GitHub Release với bốn ZIP. Chỉ workflow release
+có contents: write để tạo release; không tự push nhánh distribution.
+Artifact không phải bằng chứng runtime đã được cài.
 
 ## Update/rollback
 
