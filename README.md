@@ -3,7 +3,7 @@
 Base project cho thư viện skill dùng chung với **Codex, Claude Code và Gemini CLI**.
 Một nguồn nội dung trong `skills/`, các package và catalog được sinh tự động.
 
-**Phase 1 chưa có skill chuyên môn.** Fixture chỉ kiểm tra đóng gói; không cài
+**Chưa có skill chuyên môn hoặc release production.** Fixture chỉ kiểm tra đóng gói; không cài
 hoặc phát hành fixture như một bộ skill làm game. Chưa chọn license nguồn mở.
 
 ## Bắt đầu phát triển
@@ -52,13 +52,17 @@ build thật sẽ báo lỗi. `dist/packages` chứa ba package và ZIP;
 
 Cài package vào runtime phù hợp, mở project game rồi yêu cầu agent thực hiện task.
 Rules của game được áp dụng riêng từ templates; không copy toàn bộ toolkit vào game.
-Trong Phase 1 chưa có skill làm game để sử dụng thực tế.
+Hiện chưa có skill làm game để sử dụng thực tế.
+
+**Superpowers là tùy chọn**, cung cấp quy trình planning/debugging/review và được
+cài một lần cho runtime bạn dùng; toolkit không đóng gói kèm hoặc tự cài nó.
+Không cần clone hai repo thủ công. Nếu đã có Superpowers, không cài thêm bản thứ hai.
+Xem [cài đặt và Superpowers](docs/installation.md#superpowers-tùy-chọn).
 
 - [Cài đặt, cập nhật và rollback](docs/installation.md)
 - [Kiến trúc và CLI](docs/architecture.md)
 - [Contracts và nguồn adapter](docs/adapter-contracts.md)
 - [Quy trình phân phối Git](docs/release-process.md)
-- [Superpowers](docs/superpowers-integration.md)
 - [Permissions](docs/permissions.md)
 - [Bằng chứng kiểm tra và giới hạn](docs/verification.md)
 

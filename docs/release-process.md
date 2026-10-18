@@ -1,6 +1,6 @@
 # Quy trình phân phối Git
 
-Phase 1 chỉ chuẩn bị artifacts/runbook. Không tự tạo remote, push, tag hoặc release.
+CLI chỉ chuẩn bị artifacts; không tự tạo remote, push, tag hoặc release.
 Chưa có license nguồn mở; cần chốt quyền chia sẻ trước khi phát hành công khai.
 
 ## Source và refs

@@ -30,7 +30,7 @@ chính thức của runtime. Không được báo "runtime accepted" từ các k
 
 | Runtime | Quan sát local | Install / discovery / invocation |
 |---|---|---|
-| Codex CLI | 0.160.0 | Local fixture install/discovery đã xác minh; model smoke bị sandbox chặn đọc file |
+| Codex CLI | 0.160.0 | Git fixture install/enabled và native model invocation đã pass |
 | Claude Code | Không tìm thấy trong PATH lúc khảo sát | blocked |
 | Gemini CLI | Không tìm thấy trong PATH lúc khảo sát | blocked |
 

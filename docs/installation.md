@@ -1,7 +1,7 @@
 # Cài đặt, sử dụng, cập nhật và rollback
 
-Hiện toolkit chưa có remote, release hoặc skill thật. Các URL OWNER/REPO và tags
-dưới đây là **mẫu để thay sau khi xuất bản**, không phải nguồn cài đang tồn tại.
+Hiện toolkit chưa có release production hoặc skill thật. Các URL OWNER/REPO và tags
+dưới đây là **mẫu để thay bằng nguồn release thực tế**, không phải nguồn cài production đã xác minh.
 Không cài fixture để làm game. Private repo cần quyền Git sẵn có; không nhúng token vào URL.
 
 ## Người phát triển
@@ -9,7 +9,7 @@ Không cài fixture để làm game. Private repo cần quyền Git sẵn có; k
 ```powershell
 git clone https://github.com/OWNER/REPO.git
 cd REPO
-git switch --detach v0.1.0
+git switch --detach v0.1.1
 uv sync --locked
 uv run gat validate
 uv run pytest
@@ -22,13 +22,13 @@ Build thật cần skill thật; ví dụ fixture có trong README.
 
 ## Người sử dụng — cài từ Git
 
-Chỉ dùng khi source đã được build và xuất bản vào tag **dist-v0.1.0** theo runbook.
+Chỉ dùng khi source đã được build và xuất bản vào tag **dist-v0.1.1** theo runbook.
 Không đăng ký nhánh main làm nguồn cài: main không chứa output build.
 
 ### Codex
 
 ```powershell
-codex plugin marketplace add https://github.com/OWNER/REPO.git --ref dist-v0.1.0
+codex plugin marketplace add https://github.com/OWNER/REPO.git --ref dist-v0.1.1
 codex plugin add game-agent-toolkit@game-agent-toolkit
 codex plugin list
 ```
@@ -43,7 +43,7 @@ Khởi động chat mới và kiểm tra danh sách skill. Có thể cần refre
 Trong Claude Code, đăng ký marketplace từ ref đã chọn:
 
 ```text
-/plugin marketplace add https://github.com/OWNER/REPO.git#dist-v0.1.0
+/plugin marketplace add https://github.com/OWNER/REPO.git#dist-v0.1.1
 /plugin install game-agent-toolkit@game-agent-toolkit
 ```
 
@@ -55,7 +55,7 @@ component inventory, sau đó gọi skill theo namespace runtime hiển thị.
 ### Gemini CLI
 
 ```powershell
-gemini extensions install https://github.com/OWNER/REPO.git --ref dist-v0.1.0
+gemini extensions install https://github.com/OWNER/REPO.git --ref dist-v0.1.1
 gemini extensions list
 ```
 
@@ -66,7 +66,7 @@ Giữ confirmation mặc định, không dùng --consent hoặc --auto-update tr
 Đây cũng là đường dự phòng nếu một runtime không hỗ trợ cú pháp remote/ref mong muốn:
 
 ```powershell
-git clone --branch dist-v0.1.0 https://github.com/OWNER/REPO.git toolkit-installed
+git clone --branch dist-v0.1.1 https://github.com/OWNER/REPO.git toolkit-installed
 codex plugin marketplace add ./toolkit-installed
 claude plugin marketplace add ./toolkit-installed
 claude plugin install game-agent-toolkit@game-agent-toolkit
@@ -85,6 +85,32 @@ bạn sử dụng. Không cần uv/Python để dùng package đã sinh; cần G
 
 Không cần copy toolkit source vào game. Plugin chỉ cung cấp hướng dẫn và tài nguyên,
 không tự cấp quyền filesystem, không tự cài game packages hoặc chạy editor.
+
+## Superpowers (tùy chọn)
+
+Toolkit và Superpowers là hai bộ skill độc lập:
+
+| Thành phần | Vai trò |
+|---|---|
+| Game Agent Toolkit | Kiểm tra/đóng gói skill; nội dung chuyên môn game sẽ được bổ sung trong skills/ |
+| Superpowers | Quy trình brainstorming, planning, debugging, TDD và review |
+| Rules của game | Convention, phiên bản engine/package và lệnh kiểm tra của project |
+
+Toolkit không chứa bản sao Superpowers, không tự cài và không yêu cầu dependency này
+để validate/build. Các skill chuyên môn sau này cần nêu rõ dependency nếu có.
+
+Người dùng không phải clone hai repo thủ công. Cài toolkit từ nguồn phân phối;
+nếu muốn dùng thêm Superpowers thì cài plugin đó một lần cho runtime tương ứng,
+không cài lại theo từng project game. Nếu runtime đã có Superpowers thì bỏ qua bước này.
+
+Theo [hướng dẫn chính thức của Superpowers](https://github.com/obra/superpowers#installation):
+trong Codex App, mở **Plugins**, tìm **Superpowers** ở mục Coding và chọn cài đặt.
+Codex CLI dùng `/plugins`, tìm Superpowers và chọn **Install Plugin**.
+Claude Code/Gemini CLI dùng hướng dẫn tương ứng trong cùng nguồn upstream.
+
+Hai plugin được cập nhật riêng. Không copy thêm skill Superpowers vào toolkit vì
+có thể tạo bản trùng và khiến phiên bản lệch nhau. Chưa có evaluation xác nhận
+hiệu quả phối hợp trên cả ba runtime.
 
 ## Update và rollback
 
