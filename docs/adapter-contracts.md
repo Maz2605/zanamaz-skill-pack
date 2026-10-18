@@ -32,13 +32,8 @@ Kiểm tra tĩnh hiện chỉ kiểm tra hợp đồng manifest tối thiểu, i
 catalog paths và checksum. Không tải JSON schema từ mạng và không thay thế validator
 chính thức của runtime. Không được báo "runtime accepted" từ các kiểm tra này.
 
-## Compatibility matrix
+## Runtime verification
 
-| Runtime | Quan sát local | Install / discovery / invocation |
-|---|---|---|
-| Codex CLI | 0.160.0 | Git fixture install/enabled và native model invocation đã pass |
-| Claude Code | Không tìm thấy trong PATH lúc khảo sát | blocked |
-| Gemini CLI | Không tìm thấy trong PATH lúc khảo sát | blocked |
-
-Không suy từ model family sang runtime support. Mỗi lần cập nhật đặc tả cần review
-manifest, chạy tests và ghi phiên bản runtime thực sự đã dùng.
+Chưa xác nhận minimum runtime versions hoặc native invocation của đủ 9 skill trên
+cả ba runtime. Ghi evidence theo [hướng dẫn kiểm chứng](verification.md), không suy
+runtime support từ model family hoặc packaging pass.

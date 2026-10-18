@@ -1,6 +1,9 @@
 # Evaluation — Game Dev Skills v1
 
-Kết quả đã chạy: [pilot 2026-10-18](results/2026-10-18-pilot.md), gồm 32 responses và 2 focused reruns. Đọc giới hạn trước khi suy rộng chất lượng.
+Giữ runner, scenarios và fixtures để chạy lại evaluation. Báo cáo pilot theo ngày
+được lưu trong [source tag v1.1.0](https://github.com/Maz2605/zanamaz-skill-pack/blob/v1.1.0/evals/results/2026-10-18-pilot.md),
+không duy trì nhật ký thử nghiệm trên main. Pilot cũ gồm 32 responses và 2 focused
+reruns trên 8 scenarios; chưa chứng minh chất lượng thực thi trong engine hoặc tiết kiệm token.
 
 [Scenarios](scenarios.json) có 36 skill cases (Unity, Cocos, scope, missing context cho mỗi skill) và 8 integration cases. Context trong fixtures/ là source có lỗi được cài cố ý, không phải Unity/Creator project chạy được.
 

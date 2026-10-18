@@ -29,18 +29,6 @@ uv run pytest
 hoặc cài đủ ba agent để chạy validator, tests và build.
 Build/validate không truy cập mạng; lần setup môi trường có thể cần mạng.
 
-## Kiểm tra riêng pipeline bằng fixture
-
-```powershell
-uv run gat build --target all --fixture-mode --skills-root tests/fixtures/valid --output artifacts/packages
-uv run gat distribution --fixture-mode --skills-root tests/fixtures/valid --output artifacts/distribution
-uv run gat smoke --target all --package artifacts/packages
-```
-
-Smoke là **preflight chỉ đọc**, không cài plugin hoặc gọi model. Runtime thiếu trả
-exit code 2; `not-run` không phải bằng chứng cài đặt/discovery/invocation thành công.
-Output fixture có tên gói `game-agent-toolkit-fixture` và cảnh báo rõ ràng.
-
 ## Build các skill thật
 
 Thêm thư mục skill theo [hợp đồng](docs/skill-guidelines.md), rồi:
@@ -80,12 +68,6 @@ Xem [cài đặt và Superpowers](docs/installation.md#superpowers-tùy-chọn).
 - [Template rules Unity/Cocos](templates/README.md)
 - [Evaluation chuyên môn](evals/README.md)
 
-## Windows trong môi trường sandbox
-
-Nếu cache/temp của hệ thống bị hạn chế, đặt `UV_CACHE_DIR` và
-`UV_PYTHON_INSTALL_DIR` vào `.cache/uv` và `.python` trong checkout trước setup.
-Với pytest, tạo `artifacts/` rồi dùng `--basetemp=artifacts/pytest-local`.
-Pytest sẽ xóa basetemp cũ của nó; chỉ dùng thư mục dành riêng cho test.
-
 Các file output không commit vào nhánh source. Không có API key hoặc cấu hình
-agent nào cần được thêm vào repository.
+agent nào cần được thêm vào repository. Fixture và lưu ý sandbox dành cho người
+bảo trì nằm trong [hướng dẫn kiểm chứng](docs/verification.md).

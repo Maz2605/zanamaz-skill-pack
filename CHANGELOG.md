@@ -1,17 +1,20 @@
 # Changelog
 
+## Unreleased
+
+- Dọn báo cáo pilot, fixture không dùng và workflow trùng; CI chỉ upload package thật, giữ regression tests và evaluation có thể chạy lại.
+- Rút gọn tài liệu kiểm chứng và release, bỏ nhật ký triển khai cũ khỏi main.
+
 ## 1.1.0 — 2026-10-18
 
 - Thêm manifest Codex portable và compatibility, metadata hiển thị và marketplace tại source root.
 - Đồng bộ metadata trong package/distribution; fixture tiếp tục được gắn nhãn riêng.
 - CI upload packages Windows/Ubuntu và publish release ZIPs khi push tag phiên bản.
-- Phát hành 9 workflow skills; giới hạn runtime/Editor/device và token được công bố trong release notes.
-
-- 9 entry points Unity/Cocos: game-dev, brainstorm (gồm design), analyze, plan, implement, debug, optimize, review, test.
+- Phát hành 9 workflow skills Unity/Cocos: game-dev, brainstorm, analyze, plan, implement, debug, optimize, review, test; giới hạn kiểm chứng được công bố trong release notes.
 - References theo workflow/engine, Superpowers tùy chọn; giữ các CLI hiện có.
 - Production integration tests, CI build nội dung thật bên cạnh fixtures.
 - 44 scenarios, source-only fixtures và explicit-payload pilot runner.
-- Chưa publish hoặc xác minh skill mới trong Editor/device.
+- Chưa xác minh skill mới trong Editor/device.
 
 ## 0.1.1 — 2026-10-18
 
