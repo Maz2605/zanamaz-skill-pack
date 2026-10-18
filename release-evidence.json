@@ -1,0 +1,7 @@
+{
+  "version": "v1.1.0",
+  "source_commit": "dc50b6d82e900ca7887972aff98684b524b689cd",
+  "release_url": "https://github.com/Maz2605/zanamaz-skill-pack/releases/tag/v1.1.0",
+  "run_url": "https://github.com/Maz2605/zanamaz-skill-pack/actions/runs/39118653963",
+  "checks": "validate and pytest passed; packages built; GitHub release assets uploaded"
+}

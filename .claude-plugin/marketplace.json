@@ -1,0 +1,12 @@
+{
+  "name": "game-agent-toolkit",
+  "owner": {
+    "name": "Maz2605"
+  },
+  "plugins": [
+    {
+      "name": "game-agent-toolkit",
+      "source": "./plugins/claude"
+    }
+  ]
+}
