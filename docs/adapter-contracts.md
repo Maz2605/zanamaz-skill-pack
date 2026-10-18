@@ -34,6 +34,6 @@ chính thức của runtime. Không được báo "runtime accepted" từ các k
 
 ## Runtime verification
 
-Chưa xác nhận minimum runtime versions hoặc native invocation của đủ 9 skill trên
+Chưa xác nhận minimum runtime versions hoặc native invocation của toàn bộ skill trên
 cả ba runtime. Ghi evidence theo [hướng dẫn kiểm chứng](verification.md), không suy
 runtime support từ model family hoặc packaging pass.

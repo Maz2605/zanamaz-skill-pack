@@ -9,7 +9,7 @@ Một thư mục con không có SKILL.md là lỗi, tránh âm thầm bỏ qua s
 `src/game_agent_toolkit/` chia validator, builder, managed-output transaction,
 CLI và runtime preflight. Adapter chỉ giữ manifest tối thiểu; không giữ skill riêng.
 `evals/` chứa scenarios, source-only fixtures và runner explicit-payload, không phải
-engine runtime harness. 9 skill tự chứa references; builder không sinh knowledge.
+engine runtime harness. Các skill tự chứa references; builder không sinh knowledge.
 
 ## Giao diện
 

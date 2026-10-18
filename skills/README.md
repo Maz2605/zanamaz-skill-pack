@@ -1,12 +1,13 @@
 # Game Dev Skills — catalog v1
 
-9 entry points cho Unity C# và Cocos Creator TypeScript, phát hành trong 1.1.0. README này không đóng gói; gọi mỗi skill theo tên/namespace runtime hiển thị. Xem release notes để biết giới hạn kiểm chứng.
+10 entry points hiện tại cho Unity C# và Cocos Creator TypeScript (1.1.0 phát hành 9; source bổ sung feature-docs). README này không đóng gói; gọi mỗi skill theo tên/namespace runtime hiển thị. Xem release notes để biết giới hạn kiểm chứng.
 
 | Skill | Kết quả | Mutation |
 |---|---|---|
 | [game-dev](game-dev/SKILL.md) | Chọn và thực hiện workflow theo intent/engine | Theo scope gốc |
 | [brainstorm](brainstorm/SKILL.md) | Ý tưởng đến thiết kế, gồm design | Không production |
-| [analyze](analyze/SKILL.md) | Flow, ownership, dependencies, evidence | Read-only |
+| [analyze](analyze/SKILL.md) | Docs trước, source xác minh; flow và impact | Read-only |
+| [feature-docs](feature-docs/SKILL.md) | Tạo/cập nhật hồ sơ và mục lục từng feature | Docs trong scope |
 | [plan](plan/SKILL.md) | Task code/assets/data, contracts, checks | Tài liệu nếu host/scope cho phép |
 | [implement](implement/SKILL.md) | Feature/refactor được giao | Theo scope |
 | [debug](debug/SKILL.md) | Root cause hoặc fix + regression | Investigate / Fix |

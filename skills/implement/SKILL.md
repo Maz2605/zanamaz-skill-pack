@@ -28,7 +28,7 @@ Không mặc định MCP/Editor/device, framework hoặc package. Không tự c�
 3. Với behavior change, tạo regression/acceptance check phù hợp trước; không dựng harness lớn cho thay đổi nhỏ ít rủi ro.
 4. Triển khai logic, lifecycle/cleanup, error paths và migration liên quan; không tự thêm package/abstraction.
 5. Compile/typecheck theo project, tích hợp asset wiring khi có công cụ và scope; thiếu Editor vẫn làm source có thể xác minh.
-6. Chạy checks phù hợp, review diff và cập nhật docs bền vững nếu behavior/architecture đổi trong phạm vi.
+6. Chạy checks phù hợp, review diff và cập nhật docs bền vững nếu behavior/architecture đổi trong phạm vi. Nếu có hồ sơ feature, sửa flow/contracts/source links và mốc đối chiếu tương ứng; dùng feature-docs khi có trong inventory và task cần. Không tạo hồ sơ mọi feature hoặc khởi động lại pipeline.
 
 ## Đầu ra và kiểm chứng
 

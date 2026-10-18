@@ -6,6 +6,7 @@
 |---|---|---|
 | Khám phá/chọn giải pháp, thiết kế mới | brainstorm | plan sau khi chốt |
 | Hiểu code/flow/impact | analyze | debug nếu tìm nguyên nhân lỗi |
+| Đóng/cập nhật docs hiện trạng từng feature | feature-docs | Không tự sửa production |
 | Kế hoạch theo thiết kế đã rõ | plan | Không tự execute |
 | Thực hiện feature/refactor | implement | test/review phù hợp phạm vi |
 | Điều tra hoặc sửa symptom | debug | test regression |

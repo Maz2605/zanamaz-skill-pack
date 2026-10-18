@@ -95,7 +95,7 @@ Toolkit và Superpowers là hai bộ skill độc lập:
 
 | Thành phần | Vai trò |
 |---|---|
-| Game Agent Toolkit | 9 workflow chuyên môn game và kiến thức Unity/Cocos, cùng công cụ đóng gói |
+| Game Agent Toolkit | Các workflow chuyên môn game và kiến thức Unity/Cocos, cùng công cụ đóng gói |
 | Superpowers | Quy trình brainstorming, planning, debugging, TDD và review |
 | Rules của game | Convention, phiên bản engine/package và lệnh kiểm tra của project |
 

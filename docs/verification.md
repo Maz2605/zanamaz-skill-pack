@@ -26,7 +26,7 @@ và kết quả từng bước. gat smoke chỉ là preflight; exit 0 không ch�
 ## Giới hạn hiện tại
 
 - [Evaluation](../evals/README.md) mới có source-fixture pilot, chưa chứng minh
-  hiệu quả trên game thật, native invocation của đủ 9 skill hoặc tiết kiệm token.
+  hiệu quả trên game thật, native invocation của toàn bộ skill hoặc tiết kiệm token.
 - Validator hỗ trợ tập Markdown trong [hợp đồng skill](skill-guidelines.md),
   không toàn bộ CommonMark/HTML, URL mạng hoặc anchor.
 - Static manifest checks không thay full upstream schema/runtime acceptance.

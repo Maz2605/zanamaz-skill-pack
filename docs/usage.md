@@ -1,10 +1,10 @@
 # Dùng Game Dev Skills
 
-Pack 1.1.0 cung cấp 9 skill cho Unity C# và Cocos Creator TypeScript, không cấp quyền filesystem hoặc cung cấp engine runtime. Cài theo installation guide và đọc giới hạn kiểm chứng trong release notes.
+Source hiện tại cung cấp 10 skill cho Unity C# và Cocos Creator TypeScript; bản phát hành 1.1.0 có 9. Pack không cấp quyền filesystem hoặc cung cấp engine runtime. Cài theo installation guide và đọc giới hạn kiểm chứng trong release notes.
 
 ## Chọn cách gọi
 
-Chưa rõ workflow: chọn game-dev trong inventory. Muốn cố định công việc: chọn trực tiếp brainstorm, analyze, plan, implement, debug, optimize, review hoặc test. Namespace/cú pháp theo host, không mặc định mọi runtime có /game-dev.
+Chưa rõ workflow: chọn game-dev trong inventory. Muốn cố định công việc: chọn trực tiếp brainstorm, analyze, feature-docs, plan, implement, debug, optimize, review hoặc test. Namespace/cú pháp theo host, không mặc định mọi runtime có /game-dev.
 
 Ví dụ: “Analyze luồng load level và release tài nguyên, chưa sửa”; “Brainstorm queue popup phù hợp UI hiện có”; “Debug rồi sửa listener bị giữ sau close”; “Review diff, không fix”; “Test Design Only cho save migration”.
 
@@ -14,7 +14,13 @@ AGENTS.md là entry ngắn, docs/agent giữ project-context, architecture và c
 
 Xem templates/README.md. Không thêm verification vào rules; skill chọn checks phù hợp. Không tự ghi quyết định lâu dài từ tiến độ tạm hoặc ghi đè rules khi update template.
 
-## Superpowers
+## Docs theo feature
+
+Gọi feature-docs: “Đóng docs cho Popup hiện tại để phiên sau đọc tiếp” hoặc “Cập nhật docs SaveLoad theo thay đổi vừa làm”. Skill ưu tiên cấu trúc docs hiện có; khi chưa có, tạo `docs/features/README.md` và một hồ sơ `docs/features/<feature-name>.md`. Hồ sơ giữ flow, entry points, dependencies/ownership, wiring, constraints và mốc đối chiếu source; không thay implementation plan.
+
+Analyze đọc mục lục và hồ sơ liên quan trước, rồi mở source cần thiết để xác minh. Không có docs thì truy code như trước. Docs thiếu/cũ thì phân tích phần còn thiếu từ code và báo mismatch; analyze không tự tạo/sửa docs. Khi được giao sửa feature, cập nhật hồ sơ bị ảnh hưởng trong scope để phiên sau có điểm bắt đầu đúng.
+
+## Phối hợp Superpowers
 
 | Công việc | Workflow có thể phối hợp |
 |---|---|

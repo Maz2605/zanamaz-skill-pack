@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Thêm feature-docs để tạo/cập nhật hồ sơ hiện trạng theo feature, mục lục và nguồn đối chiếu.
+- Analyze ưu tiên docs liên quan rồi xác minh source; thiếu docs vẫn phân tích code, không tự ghi docs.
+- Đồng bộ router, implement và catalog 10 skill; bổ sung scenarios review docs thiếu/cũ và giới hạn kiểm chứng.
+
 - Dọn báo cáo pilot, fixture không dùng và workflow trùng; CI chỉ upload package thật, giữ regression tests và evaluation có thể chạy lại.
 - Rút gọn tài liệu kiểm chứng và release, bỏ nhật ký triển khai cũ khỏi main.
 

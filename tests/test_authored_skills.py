@@ -6,7 +6,7 @@ from game_agent_toolkit.build import build, distribution, MANIFESTS
 from game_agent_toolkit.validation import validate
 
 
-NAMES = {'game-dev', 'brainstorm', 'analyze', 'plan', 'implement', 'debug', 'optimize', 'review', 'test'}
+NAMES = {'game-dev', 'brainstorm', 'analyze', 'feature-docs', 'plan', 'implement', 'debug', 'optimize', 'review', 'test'}
 
 
 def test_authored_catalog_and_self_contained_references(project):
@@ -21,7 +21,7 @@ def test_authored_catalog_and_self_contained_references(project):
 def test_authored_packages_and_distribution_preserve_source(project, tmp_path):
     packages = tmp_path / 'packages'
     report = build(project, project / 'skills', packages)
-    assert report['skill_count'] == 9
+    assert report['skill_count'] == len(NAMES)
     assert report['fixture_mode'] is False
     assert report['verification'] == 'static-packaging'
     for target, manifest in MANIFESTS.items():

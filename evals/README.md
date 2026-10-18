@@ -7,6 +7,8 @@ reruns trên 8 scenarios; chưa chứng minh chất lượng thực thi trong en
 
 [Scenarios](scenarios.json) có 36 skill cases (Unity, Cocos, scope, missing context cho mỗi skill) và 8 integration cases. Context trong fixtures/ là source có lỗi được cài cố ý, không phải Unity/Creator project chạy được.
 
+[Scenarios feature-docs và docs-first analyze](feature-docs-scenarios.md) bổ sung 8 case review hành vi cho source hiện tại, chưa chạy model pilot và không nằm trong runner 44 case cũ.
+
 ## Ba lớp bằng chứng
 
 1. Pytest/gat: metadata, links, source integrity và packaging; không chấm chuyên môn.

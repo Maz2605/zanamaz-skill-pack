@@ -1,6 +1,6 @@
 ---
 name: game-dev
-description: "Use when a Unity/Cocos game task needs intent and engine routing across brainstorming/design, analysis, planning, implementation, debugging, optimization, review or testing; đầu vào chung khi chưa chọn skill."
+description: "Use when a Unity/Cocos game task needs intent and engine routing across design, analysis, feature documentation, planning, implementation, debugging, optimization, review or testing; đầu vào chung khi chưa chọn skill."
 ---
 
 # Game Dev — tiếp nhận và chọn workflow
