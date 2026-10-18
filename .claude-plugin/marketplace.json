@@ -1,0 +1,12 @@
+{
+  "name": "game-agent-toolkit-fixture",
+  "owner": {
+    "name": "Fixture publisher"
+  },
+  "plugins": [
+    {
+      "name": "game-agent-toolkit-fixture",
+      "source": "./plugins/claude"
+    }
+  ]
+}

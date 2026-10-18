@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "verification": "static-packaging",
+  "version": "0.1.0",
+  "source_commit": "deb2eff5ee77e1ef7f946b1428385423b69f657d",
+  "source_dirty": false,
+  "fixture_mode": true,
+  "skill_count": 1,
+  "checksums": {
+    "toolkit-probe/SKILL.md": "26554e14b5d0b487034a40c1b754071151151f01e677e1e81b48c2efc34e89da",
+    "toolkit-probe/references/notes.md": "9aefa057d57a133a63e8f1fa2372d5b3533e8ee44c68d26a08b20ea44170799a"
+  }
+}
