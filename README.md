@@ -1,7 +1,12 @@
-# Game Agent Toolkit
+# zanamaz-skill-pack
+
+[GitHub](https://github.com/Maz2605/zanamaz-skill-pack) ·
+[CI / Artifacts](https://github.com/Maz2605/zanamaz-skill-pack/actions) ·
+[Releases](https://github.com/Maz2605/zanamaz-skill-pack/releases)
 
 Base project cho thư viện skill dùng chung với **Codex, Claude Code và Gemini CLI**.
 Một nguồn nội dung trong `skills/`, các package và catalog được sinh tự động.
+Tên package Python/plugin hiện tại là `game-agent-toolkit`; CLI là `gat`.
 
 **Chưa có skill chuyên môn hoặc release production.** Fixture chỉ kiểm tra đóng gói; không cài
 hoặc phát hành fixture như một bộ skill làm game. Chưa chọn license nguồn mở.
@@ -9,9 +14,10 @@ hoặc phát hành fixture như một bộ skill làm game. Chưa chọn license
 ## Bắt đầu phát triển
 
 Cần Git và [uv](https://docs.astral.sh/uv/getting-started/installation/).
-Clone repository sau khi có remote; hiện có thể làm việc ngay trong workspace này.
 
 ```powershell
+git clone https://github.com/Maz2605/zanamaz-skill-pack.git
+cd zanamaz-skill-pack
 uv sync --locked
 uv run gat --help
 uv run gat validate
@@ -41,7 +47,7 @@ Thêm thư mục skill theo [hợp đồng](docs/skill-guidelines.md), rồi:
 ```powershell
 uv run gat validate
 uv run gat build --target all
-uv run gat distribution --publisher "Tên chủ sở hữu marketplace thực tế"
+uv run gat distribution --publisher "Maz2605"
 ```
 
 Không cần sửa danh sách skill trong script. Source rỗng validate được nhưng

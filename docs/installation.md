@@ -1,22 +1,26 @@
 # Cài đặt, sử dụng, cập nhật và rollback
 
-Hiện toolkit chưa có release production hoặc skill thật. Các URL OWNER/REPO và tags
-dưới đây là **mẫu để thay bằng nguồn release thực tế**, không phải nguồn cài production đã xác minh.
+Repository: [Maz2605/zanamaz-skill-pack](https://github.com/Maz2605/zanamaz-skill-pack).
+Tên repository khác tên package/plugin `game-agent-toolkit`; các lệnh cài dùng tên plugin.
+
+Hiện toolkit chưa có release production hoặc skill thật. Ref `dist-v0.1.1` bên dưới
+là **ví dụ cho bản phân phối cần xuất bản**, không phải tag cài production đã xác minh.
+Kiểm tra [Releases](https://github.com/Maz2605/zanamaz-skill-pack/releases)
+và chọn dist tag thực tế trước khi chạy lệnh cài plugin.
 Không cài fixture để làm game. Private repo cần quyền Git sẵn có; không nhúng token vào URL.
 
 ## Người phát triển
 
 ```powershell
-git clone https://github.com/OWNER/REPO.git
-cd REPO
-git switch --detach v0.1.1
+git clone https://github.com/Maz2605/zanamaz-skill-pack.git
+cd zanamaz-skill-pack
 uv sync --locked
 uv run gat validate
 uv run pytest
 ```
 
-Nếu muốn sửa và đóng góp, tạo branch phát triển riêng từ ref đã chọn.
-Khi chưa có tag source, dùng checkout main để phát triển local.
+Các lệnh trên dùng nhánh mặc định main. Nếu muốn sửa và đóng góp, tạo branch
+phát triển riêng. Khi có tag source đã phát hành, có thể checkout tag để ghim phiên bản.
 Thay đổi version trong pyproject.toml rồi cập nhật lockfile bằng `uv lock`.
 Build thật cần skill thật; ví dụ fixture có trong README.
 
@@ -28,7 +32,7 @@ Không đăng ký nhánh main làm nguồn cài: main không chứa output build
 ### Codex
 
 ```powershell
-codex plugin marketplace add https://github.com/OWNER/REPO.git --ref dist-v0.1.1
+codex plugin marketplace add https://github.com/Maz2605/zanamaz-skill-pack.git --ref dist-v0.1.1
 codex plugin add game-agent-toolkit@game-agent-toolkit
 codex plugin list
 ```
@@ -43,7 +47,7 @@ Khởi động chat mới và kiểm tra danh sách skill. Có thể cần refre
 Trong Claude Code, đăng ký marketplace từ ref đã chọn:
 
 ```text
-/plugin marketplace add https://github.com/OWNER/REPO.git#dist-v0.1.1
+/plugin marketplace add https://github.com/Maz2605/zanamaz-skill-pack.git#dist-v0.1.1
 /plugin install game-agent-toolkit@game-agent-toolkit
 ```
 
@@ -55,7 +59,7 @@ component inventory, sau đó gọi skill theo namespace runtime hiển thị.
 ### Gemini CLI
 
 ```powershell
-gemini extensions install https://github.com/OWNER/REPO.git --ref dist-v0.1.1
+gemini extensions install https://github.com/Maz2605/zanamaz-skill-pack.git --ref dist-v0.1.1
 gemini extensions list
 ```
 
@@ -66,7 +70,7 @@ Giữ confirmation mặc định, không dùng --consent hoặc --auto-update tr
 Đây cũng là đường dự phòng nếu một runtime không hỗ trợ cú pháp remote/ref mong muốn:
 
 ```powershell
-git clone --branch dist-v0.1.1 https://github.com/OWNER/REPO.git toolkit-installed
+git clone --branch dist-v0.1.1 https://github.com/Maz2605/zanamaz-skill-pack.git toolkit-installed
 codex plugin marketplace add ./toolkit-installed
 claude plugin marketplace add ./toolkit-installed
 claude plugin install game-agent-toolkit@game-agent-toolkit

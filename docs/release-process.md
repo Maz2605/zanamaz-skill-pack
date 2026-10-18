@@ -1,5 +1,10 @@
 # Quy trình phân phối Git
 
+Repository source và distribution: [Maz2605/zanamaz-skill-pack](https://github.com/Maz2605/zanamaz-skill-pack).
+Theo dõi [CI / Artifacts](https://github.com/Maz2605/zanamaz-skill-pack/actions)
+và [Releases](https://github.com/Maz2605/zanamaz-skill-pack/releases).
+Các ref distribution/dist-vVERSION dưới đây là quy ước cho bản phân phối được xuất bản.
+
 CLI chỉ chuẩn bị artifacts; không tự tạo remote, push, tag hoặc release.
 Chưa có license nguồn mở; cần chốt quyền chia sẻ trước khi phát hành công khai.
 
@@ -22,7 +27,7 @@ uv sync --locked
 uv run gat validate
 uv run pytest
 uv run gat build --target all
-uv run gat distribution --publisher "Tên owner thực tế"
+uv run gat distribution --publisher "Maz2605"
 ```
 
 Review báo cáo: fixture_mode=false, version đúng, source_commit không null,
