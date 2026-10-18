@@ -63,7 +63,10 @@ distribution.yml là workflow_dispatch: validate/tests, sinh package/distributio
 và upload artifact. Mặc định fixture mode; build thật cần source không rỗng và owner thật.
 release.yml chạy khi push tag vVERSION: kiểm tra tag/version, validate/tests,
 build packages/distribution và tạo GitHub Release với bốn ZIP. Chỉ workflow release
-có contents: write để tạo release; không tự push nhánh distribution.
+có contents: write để tạo release và push nhánh distribution/tag dist-vVERSION.
+Sau khi upload release assets thành công, workflow ghi release-evidence.json gồm
+source commit, URL release và CI run. Push refs là atomic và không force; release
+tag đã công bố không được di chuyển. Không chạy hai release đồng thời.
 Artifact không phải bằng chứng runtime đã được cài.
 
 ## Update/rollback

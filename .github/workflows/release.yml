@@ -36,3 +36,24 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           gh release create "$RELEASE_TAG" artifacts/release/packages/*.zip artifacts/release/distribution.zip --verify-tag --title "Game Agent Toolkit $RELEASE_TAG" --notes-file "docs/releases/${RELEASE_TAG#v}.md"
+      - name: Publish installable distribution and release evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          export RELEASE_URL="$(gh release view "$RELEASE_TAG" --json url --jq .url)"
+          python3 -c 'import json, os; from pathlib import Path; p = Path("artifacts/release/distribution"); (p / ".gat-managed.json").unlink(missing_ok=True); (p / "release-evidence.json").write_text(json.dumps({"version": os.environ["RELEASE_TAG"], "source_commit": os.environ["GITHUB_SHA"], "release_url": os.environ["RELEASE_URL"], "run_url": "https://github.com/" + os.environ["GITHUB_REPOSITORY"] + "/actions/runs/" + os.environ["GITHUB_RUN_ID"], "checks": "validate and pytest passed; packages built; GitHub release assets uploaded"}, indent=2) + "\n")'
+          gh auth setup-git
+          cd artifacts/release/distribution
+          git init -b distribution
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          if git ls-remote --exit-code --heads origin distribution; then
+            git fetch origin refs/heads/distribution
+            git reset --soft FETCH_HEAD
+          fi
+          git add --all
+          git commit -m "Publish ${RELEASE_TAG} distribution"
+          git tag "dist-${RELEASE_TAG}"
+          git push --atomic origin HEAD:refs/heads/distribution "refs/tags/dist-${RELEASE_TAG}"
