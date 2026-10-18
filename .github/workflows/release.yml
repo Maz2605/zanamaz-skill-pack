@@ -35,7 +35,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          gh release create "$RELEASE_TAG" artifacts/release/packages/*.zip artifacts/release/distribution.zip --verify-tag --title "Game Agent Toolkit $RELEASE_TAG" --notes-file "docs/releases/${RELEASE_TAG#v}.md"
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" artifacts/release/packages/*.zip artifacts/release/distribution.zip --clobber
+          else
+            gh release create "$RELEASE_TAG" artifacts/release/packages/*.zip artifacts/release/distribution.zip --verify-tag --title "Game Agent Toolkit $RELEASE_TAG" --notes-file "docs/releases/${RELEASE_TAG#v}.md"
+          fi
       - name: Publish installable distribution and release evidence
         env:
           GH_TOKEN: ${{ github.token }}
@@ -54,6 +58,8 @@ jobs:
             git reset --soft FETCH_HEAD
           fi
           git add --all
-          git commit -m "Publish ${RELEASE_TAG} distribution"
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish ${RELEASE_TAG} distribution"
+          fi
           git tag "dist-${RELEASE_TAG}"
           git push --atomic origin HEAD:refs/heads/distribution "refs/tags/dist-${RELEASE_TAG}"
