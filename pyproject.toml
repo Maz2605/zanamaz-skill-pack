@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "game-agent-toolkit"
+version = "0.1.0"
+description = "Build and validate shared game-agent skills for Codex, Claude Code, and Gemini CLI."
+requires-python = ">=3.12,<3.13"
+dependencies = ["PyYAML>=6.0.2,<7"]
+
+[project.scripts]
+gat = "game_agent_toolkit.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8.3,<9"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/game_agent_toolkit"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"adapters" = "game_agent_toolkit/adapters"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

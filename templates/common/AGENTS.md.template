@@ -1,0 +1,14 @@
+# Project rules — REPLACE: project name
+
+Ghép thủ công vào rules hiện có, không ghi đè tự động.
+
+- Engine/runtime version source: REPLACE.
+- Architecture/convention references: REPLACE.
+- Dependencies/packages source: REPLACE.
+- Build command: REPLACE hoặc ghi rõ chưa có.
+- Test command: REPLACE hoặc ghi rõ chưa có.
+- Scope: làm đúng task đã giao; giữ hành vi ngoài phạm vi.
+- Không tự thêm package/API/build changes ngoài phạm vi đã được giao.
+- Không phá hủy Git/assets, đổi GUID/UUID hoặc publish khi chưa được giao rõ.
+- Chỉ tuyên bố kiểm tra thực sự đã chạy; báo lỗi và phần chưa xác minh.
+- Permissions do runtime/sandbox quản lý, không do file rules này cấp.

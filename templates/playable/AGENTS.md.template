@@ -1,0 +1,8 @@
+# Playable — bổ sung rules chung
+
+- Engine/toolchain/version sources: REPLACE.
+- Target network/browser/device và SDK contract: REPLACE.
+- Bundle/startup/frame/memory budgets: REPLACE bằng yêu cầu thực tế.
+- Build/preview/profile commands: REPLACE.
+- Input touch/mouse, resize/orientation và CTA integration: REPLACE acceptance criteria.
+- Đo trước/sau khi tuyên bố tối ưu; không dùng chỉ số giả hoặc suy FPS từ static code.

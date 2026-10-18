@@ -1,0 +1,5 @@
+# Claude project context
+
+REPLACE: ghép rules chung từ AGENTS.md theo khả năng import của runtime đang dùng.
+Nếu runtime hỗ trợ cú pháp import, review trước khi dùng: @AGENTS.md
+Không giả định CLAUDE.md trong plugin root được tự nạp thành project context.

@@ -1,0 +1,8 @@
+# Cocos Creator — bổ sung rules chung
+
+- Version source: REPLACE file project/editor metadata thực tế.
+- Xác nhận 2.x hay 3.x trước chọn API; không đoán từ tên thư mục.
+- TypeScript/dependencies/config sources: REPLACE.
+- Typecheck/test/build commands: REPLACE.
+- Giữ UUID/meta/scene refs, lifecycle cleanup và event/tween ownership.
+- Không tuyên bố editor/runtime đã chạy từ typecheck đơn thuần.

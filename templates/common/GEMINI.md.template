@@ -1,0 +1,4 @@
+# Gemini project context
+
+REPLACE: ghép rules chung từ AGENTS.md theo cơ chế context/import của phiên bản CLI.
+Không dựa vào wrapper này để cấp quyền hoặc ép agent đọc file mà chưa kiểm tra.

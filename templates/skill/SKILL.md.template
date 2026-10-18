@@ -1,0 +1,26 @@
+---
+name: REPLACE-WITH-KEBAB-CASE-NAME
+description: "REPLACE: what this skill does and when to use it."
+---
+
+# REPLACE: Skill title
+
+## Khi sử dụng
+
+REPLACE: task và điều kiện kích hoạt cụ thể.
+
+## Khi không sử dụng
+
+REPLACE: exclusions và skill/project rule phù hợp hơn.
+
+## Thao tác
+
+1. Đọc thông tin project và version thực tế.
+2. REPLACE: các bước chuyên môn cần thiết, không sao chép workflow tổng quát.
+3. Chỉ đọc references cần cho task.
+
+## Kiểm chứng
+
+REPLACE: checks cụ thể, giới hạn môi trường và bằng chứng cần báo.
+
+Không để placeholder trong skill thật. Mẫu này không phải skill có thể cài.

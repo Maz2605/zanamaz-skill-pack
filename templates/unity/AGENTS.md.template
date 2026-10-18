@@ -1,0 +1,11 @@
+# Unity — bổ sung rules chung
+
+- Version source: ProjectSettings/ProjectVersion.txt.
+- Dependencies: Packages/manifest.json và Packages/packages-lock.json.
+- Coding/asmdef conventions: REPLACE.
+- EditMode/PlayMode/build commands: REPLACE theo project và editor thực tế.
+- Đọc lifecycle/serialization hiện có trước khi sửa.
+- Giữ .meta/GUID và serialized references; review asset moves/renames.
+- Scene/Prefab changes thuộc task đã giao được làm trong phạm vi; thay đổi ngoài
+  phạm vi phải được xác định trước, không áp dụng approval blanket cho mọi asset edit.
+- Tuyên bố tối ưu phải có số đo Profiler/Frame Debugger/Memory Profiler phù hợp.
