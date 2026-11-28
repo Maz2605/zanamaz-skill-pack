@@ -2,7 +2,7 @@
 
 ## Context engine
 
-Xác định Cocos Creator version từ metadata/config thực tế, package/lockfile, tsconfig và component tương tự; không suy version từ tên thư mục. Template này dành cho TypeScript, không Cocos2d-x. Giữ .meta/UUID, scene/prefab references và generated configuration. API 3.x không tự áp dụng cho 2.x.
+Mục tiêu Cocos duy nhất: **Creator 3.8.8**, cho 2D/3D/mixed. Xác nhận từ metadata/config, packages và tsconfig thực tế; version khác báo ngoài phạm vi. Ghi dimension từng subsystem, camera/layers, physics backend, render pipeline và Web/native khi liên quan. Giữ .meta/UUID và serialized references; không sửa generated config để né lỗi. Manual URL /3.8/ là nhánh tài liệu, không cam kết hỗ trợ mọi patch.
 
 ## Creator measurement
 
@@ -11,3 +11,7 @@ Chọn browser tooling cho Web hoặc native profiler cho native target; ghi bui
 Điều tra node count/lifetime, UI batching, texture/material changes và resource loading theo trace. Không suy draw-call giảm đồng nghĩa frame time giảm. Asset release cần giữ consumer đang dùng và cache policy.
 
 Tra [Creator native profiler 3.8](https://docs.cocos.com/creator/3.8/manual/en/advanced-topics/profiler.html) đúng target/version. Thiếu runtime thì báo chưa đo, không giả memory/FPS bằng phân tích source.
+
+## Phạm vi và đọc theo task
+
+- [Rendering/material/animation và profile](cocos-rendering.md): chỉ đọc khi task đi qua boundary này.

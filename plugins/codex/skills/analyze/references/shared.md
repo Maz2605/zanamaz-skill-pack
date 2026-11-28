@@ -2,6 +2,8 @@
 
 ## Truy vết có điểm dừng
 
+Đọc docs theo thứ tự: mục lục → hồ sơ feature → chỉ các liên kết cần cho câu hỏi. Tái sử dụng bản đồ entry points để khoanh vùng source; kiểm file/symbol và behavior thực tế. Mốc ngày/commit không đủ chứng minh docs còn đúng. Thiếu một đoạn flow thì truy source đoạn đó và dependencies cần thiết, không bỏ toàn bộ docs để đọc lại cả game. Không có docs thì bắt đầu từ trigger/source như dưới đây; không tự tạo tài liệu trong analyze.
+
 Bắt đầu từ trigger: bấm nút, vào scene, load save hoặc callback. Ghi input → điều kiện → state → side effect. Event bus cần đọc publisher và subscriber. Async cần đọc continuation và điều kiện lifetime sau await.
 
 | Câu hỏi | Evidence |

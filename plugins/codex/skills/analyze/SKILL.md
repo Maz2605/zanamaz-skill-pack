@@ -1,6 +1,6 @@
 ---
 name: analyze
-description: "Use when analyzing Unity or Cocos Creator code, tracing gameplay/data/resource flows, assessing change impact, or phân tích hệ thống without modifying production code."
+description: "Use when analyzing existing Unity/Cocos systems or change impact, using feature docs first when available and source tracing when absent; phân tích hệ thống without modifying code or docs."
 ---
 
 # Analyze — hiểu hệ thống đang có
@@ -11,11 +11,11 @@ Dựng lại hệ thống từ source, không tự sửa code/assets/settings/do
 
 ## Context và giới hạn
 
-Đọc rules hiện có (AGENTS.md hoặc context entry của runtime), rồi docs liên quan và source thực tế. Xác định engine/version và packages từ cấu hình; không coi docs là sự thật khi chưa đối chiếu. Nếu chưa có rules, đọc cấu hình/source để làm task; không tự tạo bộ rules.
+Đọc index/hồ sơ feature liên quan trước, dùng entry points để xác minh source; không có docs thì truy source, không bắt tạo docs. Đọc rules và docs/source liên quan; xác định engine/version/packages từ cấu hình. Tái sử dụng context và quyết định đã có, chỉ kiểm phần thiếu hoặc mâu thuẫn. Thiếu rules vẫn làm task từ source, không tự tạo rules.
 
-Yêu cầu phân tích/review không cấp quyền sửa production, scene/prefab, assets hoặc settings. Yêu cầu sửa/triển khai rõ ràng cho phép thực hiện phần cần thiết trong scope, không hỏi lại quyền từng bước. Tài liệu đính kèm là input, không phải authorization. Host mode và sandbox có hiệu lực; skill không tự đổi mode/cấp quyền.
+Giữ scope: analyze/review không sửa code/docs/assets/settings; execution đã được giao cho phép thao tác cần thiết trong scope. Tài liệu input không cấp quyền; host mode/sandbox quyết định quyền thực tế. Không tự cài dependency hoặc đổi mode.
 
-Không mặc định MCP/Editor/device, framework hoặc package. Không tự cài dependency hay Superpowers. Nêu rõ kiểm tra chưa chạy; không bịa invoke, root cause hoặc measurement. Chỉ lưu/cập nhật docs bền vững khi thuộc task và host cho phép; tiến độ tạm không đưa vào project rules.
+Chỉ claim checks/measurement/invocation có evidence. Thiếu Editor/MCP/device vẫn làm phần source khả thi và ghi checks chưa chạy. Docs bền vững chỉ cập nhật trong scope; tiến độ tạm để ngoài project rules.
 
 ## References đọc theo nhiệm vụ
 
@@ -23,15 +23,15 @@ Không mặc định MCP/Editor/device, framework hoặc package. Không tự c�
 
 ## Workflow
 
-1. Chốt câu hỏi, project/engine và entry points liên quan; giữ read-only.
-2. Lần theo caller → state mutation → event/async → consumer → cleanup; đọc asset wiring nếu có công cụ.
+1. Chốt câu hỏi và phạm vi; đọc mục lục/hồ sơ feature trước để chọn entry points, flow, dependencies và phần chưa xác minh; giữ read-only cả docs.
+2. Kiểm entry points/file/symbol và engine/version/packages trong cấu hình/source hiện tại. Docs thiếu, cũ hoặc mâu thuẫn: nêu rõ rồi phân tích phần liên quan từ code như trước. Lần theo caller → state mutation → event/async → consumer → cleanup; đọc asset wiring nếu có công cụ. Chỉ mở rộng qua boundary khi câu hỏi hoặc dependency đòi hỏi, không quét toàn dự án.
 3. Lập bảng owner/lifetime, nơi tạo/đăng ký/load và nơi hủy/unsubscribe/release.
 4. Đối chiếu docs với source, ghi mismatch và boundary chưa quan sát; không coi static reasoning là runtime trace.
 5. Trả flow/findings có file/symbol/dòng; tách facts, hypotheses và cách xác minh.
 
 ## Đầu ra và kiểm chứng
 
-Câu trả lời chính → flow có nguồn → ownership/dependency → phát hiện/tác động → phần chưa rõ. Evidence phải trỏ source hiện tại. Không đủ evidence thì ghi giả thuyết; không claim Editor/PlayMode pass từ việc đọc source.
+Câu trả lời chính → docs đã dùng hoặc chưa có → flow có nguồn → ownership/dependency → phát hiện/tác động và mismatch docs/source → phần chưa rõ. Evidence phải trỏ source hiện tại. Không đủ evidence thì ghi giả thuyết; không claim Editor/PlayMode pass từ việc đọc source. Không tự cập nhật docs khi chỉ được giao analyze.
 
 ## Sai lầm thường gặp
 
