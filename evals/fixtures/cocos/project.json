@@ -1,6 +1,6 @@
 {
   "engine": "Cocos Creator",
-  "version": "3.8",
+  "version": "3.8.8",
   "language": "TypeScript",
   "source_only": true,
   "dependencies": [],

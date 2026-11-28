@@ -2,11 +2,19 @@
 
 ## Unreleased
 
+- Ưu tiên Creator 3.8.8 cho 2D/3D/mixed; thêm reference theo task về camera/transform,
+  physics, UI/async, resources, save và animation/material/profiling.
+- Eval chọn mọi case, suite và repeat; topic payload theo engine, manual grading tách
+  khỏi trạng thái chạy. Đồng bộ feature-docs coverage, fixtures đa chủ đề và bridge.
+- Giữ 10 skill, version và builder byte-preserving; chưa chứng nhận Editor/device hoặc native invocation.
+- Pilot source-only Creator 3.8.8: 32 response baseline/toolkit được chấm; một mẫu
+  toolkit mất điểm cục bộ về listener dedup, đã bổ sung guidance và ghi giới hạn chưa rerun.
+
 - Thêm feature-docs để tạo/cập nhật hồ sơ hiện trạng theo feature, mục lục và nguồn đối chiếu.
 - Analyze ưu tiên docs liên quan rồi xác minh source; thiếu docs vẫn phân tích code, không tự ghi docs.
 - Đồng bộ router, implement và catalog 10 skill; bổ sung scenarios review docs thiếu/cũ và giới hạn kiểm chứng.
 
-- Dọn báo cáo pilot, fixture không dùng và workflow trùng; CI chỉ upload package thật, giữ regression tests và evaluation có thể chạy lại.
+- Dọn raw logs, fixture không dùng và workflow trùng; CI chỉ upload package thật, giữ regression tests và evaluation có thể chạy lại.
 - Rút gọn tài liệu kiểm chứng và release, bỏ nhật ký triển khai cũ khỏi main.
 
 ## 1.1.0 — 2026-10-18

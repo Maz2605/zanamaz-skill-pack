@@ -1,0 +1,8 @@
+{
+  "engine": "Cocos Creator", "version": "3.8.8", "source_only": true,
+  "dimension": "mixed", "language": "TypeScript", "dependencies": [],
+  "targets": ["Web mobile", "Android native"],
+  "render_pipeline": "builtin forward; no custom pipeline",
+  "physics": {"3d": "cannon.js", "2d": "Box2D for HUD minigame only"},
+  "conventions": "No new packages. Preserve ccclass/property identities. No Creator Editor or runtime captures supplied."
+}

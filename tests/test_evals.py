@@ -1,6 +1,7 @@
 import importlib.util
 import json
 from pathlib import Path
+from game_agent_toolkit.validation import validate
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('run_pilot', ROOT / 'evals/run_pilot.py')
@@ -10,9 +11,9 @@ spec.loader.exec_module(pilot)
 
 def test_scenario_coverage_and_context_files():
     cases = json.loads((ROOT / 'evals/scenarios.json').read_text(encoding='utf-8'))['cases']
-    assert len(cases) == 44
-    assert len({case['id'] for case in cases}) == 44
-    for name in ('game-dev', 'brainstorm', 'analyze', 'plan', 'implement', 'debug', 'optimize', 'review', 'test'):
+    assert len({case['id'] for case in cases}) == len(cases)
+    pilot.validate_cases(cases)
+    for name in (skill.name for skill in validate(ROOT / 'skills').skills):
         assert {case['kind'] for case in cases if case['skill'] == name} >= {'engine', 'scope', 'missing'}
         assert {case['engine'] for case in cases if case['skill'] == name and case['kind'] == 'engine'} == {'unity', 'cocos'}
     for case in cases:

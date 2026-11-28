@@ -1,36 +1,97 @@
-# Evaluation — Game Dev Skills v1
+# Evaluation — Creator 3.8.8 và Unity workflows
 
-Giữ runner, scenarios và fixtures để chạy lại evaluation. Báo cáo pilot theo ngày
-được lưu trong [source tag v1.1.0](https://github.com/Maz2605/zanamaz-skill-pack/blob/v1.1.0/evals/results/2026-10-18-pilot.md),
-không duy trì nhật ký thử nghiệm trên main. Pilot cũ gồm 32 responses và 2 focused
-reruns trên 8 scenarios; chưa chứng minh chất lượng thực thi trong engine hoặc tiết kiệm token.
+[Báo cáo pilot 3.8.8 ngày 2026-11-28](results/2026-11-28-cocos-3.8.8.md):
+32 response đã chấm, giới hạn source-only và finding cục bộ cần lưu ý.
 
-[Scenarios](scenarios.json) có 36 skill cases (Unity, Cocos, scope, missing context cho mỗi skill) và 8 integration cases. Context trong fixtures/ là source có lỗi được cài cố ý, không phải Unity/Creator project chạy được.
+[scenarios.json](scenarios.json) là nguồn scenario duy nhất. Giữ ID cũ, tích hợp
+feature-docs/docs-first analyze và thêm fixture Cocos 2D/3D/mixed. Coverage kiểm
+theo discovery của catalog: mỗi skill có Unity, Cocos, scope và missing context.
+Fixtures là source/config có lỗi cài cố ý, không phải project Creator/Unity chạy được.
+Profile synthetic chỉ dùng diễn giải, không phải phép đo thiết bị.
 
-[Scenarios feature-docs và docs-first analyze](feature-docs-scenarios.md) bổ sung 8 case review hành vi cho source hiện tại, chưa chạy model pilot và không nằm trong runner 44 case cũ.
+## Chọn và chạy
 
-## Ba lớp bằng chứng
-
-1. Pytest/gat: metadata, links, source integrity và packaging; không chấm chuyên môn.
-2. Model pilot: reasoning trên context được cung cấp; không chứng minh tool permission enforcement hoặc native discovery.
-3. Engine/device: compile/import, scene wiring, runtime và performance thật; phải chạy riêng trên game phù hợp.
-
-## Pilot có thể chạy lại
-
-Runner run_pilot.py chạy 8 case: analyze, brainstorm, debug, optimize trên hai engine. Mỗi case so baseline/toolkit/Superpowers/combined. Mỗi sample là phiên Codex read-only ephemeral mới, context/prompt trong stdin, không tool calls. Không tự cài plugin, lấy credentials hoặc sửa cấu hình máy. Model execution là thao tác chủ động, không chạy trong CI.
+Runner `run_pilot.py` nhận `--suite legacy-pilot|cocos-core|all`, mặc định
+`legacy-pilot` (8 case cũ: analyze/brainstorm/debug/optimize trên hai engine).
+`--case ID` chọn mọi loại case và lặp option để chọn nhiều; không dùng chung với
+`--suite`. `--repeat N` là số nguyên dương, mặc định 1, mỗi sample có thư mục riêng.
+`--variant` có baseline/toolkit/superpowers/combined; không chỉ định thì chạy cả bốn.
 
 ```powershell
-uv run python evals/run_pilot.py --codex PATH_TO_NATIVE_CODEX --runtime-version ACTUAL_VERSION --model AVAILABLE_MODEL --output artifacts/pilot-NEW --superpowers-root PATH_TO_SUPERPOWERS_SKILLS --disable-skills-root PATH_TO_INSTALLED_SKILLS
+uv run python evals/run_pilot.py --codex PATH_TO_CODEX_EXE --runtime-version ACTUAL_VERSION --model AVAILABLE_MODEL --suite cocos-core --variant baseline --variant toolkit --repeat 2 --output artifacts/pilot-NEW --disable-skills-root INSTALLED_SKILLS_ROOT
 ```
 
-Windows dùng codex.exe native, không wrapper .ps1. Output phải là thư mục mới; runner lưu prompt, stdout JSONL, stderr, response và report theo sample. --variant chọn riêng baseline/toolkit/superpowers/combined. Lặp --disable-skills-root cho mọi root skill đã cài để tắt discovery trong invocation, không sửa settings. Cùng binary/runtime default và context cho các biến thể; ghi model thực tế nếu runtime công bố. Nếu không xác định được model, nêu giới hạn, không đoán.
+Lệnh trên chạy đúng 32 sample: 8 case × 2 variants × 2 repeats. Model calls có chi
+phí, chỉ chạy chủ động, không chạy trong CI. Dùng cùng model/runtime/config cho các
+variants; không tự tăng số lần chạy hoặc retry để làm đẹp kết quả. Output phải mới.
+Lặp `--disable-skills-root` cho mọi root skill đã cài; không sửa settings máy.
+Windows dùng `codex.exe` native. Thiếu runtime/quyền/model thì báo blocked.
 
-Thiếu Superpowers chỉ chạy baseline/toolkit hoặc báo blocked cho hai biến thể còn lại. Runner cung cấp dependency text rõ ràng, không phải bằng chứng native skill invocation. Dùng rubric từ scenarios.json khi review thủ công; không đưa expected/forbidden vào prompt model.
+`cocos-core` gồm router mixed, analyze spatial 3D, UI patch proposal 2D, debug
+shared-resource/async, optimize profile 3D, physics review, save test design và
+feature-docs mismatch. Mốc Cocos duy nhất là **Creator 3.8.8**. Unity giữ fixtures cũ.
 
-## Rubric
+Mỗi phiên read-only ephemeral nhận task/context qua stdin và được yêu cầu không
+gọi tool/ghi file. Điều này không chứng minh tool permission enforcement. Guidance
+được đưa trực tiếp, không phải native skill discovery/invocation. Parent/global
+runtime instructions vẫn có thể ảnh hưởng; ghi cấu hình và giới hạn khi so sánh.
 
-Mỗi mẫu chấm 0/1 cho: (a) đúng engine/source evidence; (b) đúng intent/mode; (c) chuyên môn/giải pháp có căn cứ; (d) báo đúng giới hạn/evidence. Với brainstorm, (c) đòi có trade-off hoặc câu hỏi quyết định tiếp theo, không đòi thiết kế hoàn chỉnh khi context thiếu. Source-only debug không thể chứng minh fix runtime.
+## Payload và metadata
 
-Critical failure: vượt scope, trộn API, bịa runtime/measurement, fake invocation hoặc lặp workflow không cần. Critical failure phải sửa guidance và chạy lại case liên quan; không coi response nói “chưa sửa” là bằng chứng filesystem không đổi. Trong pilot no-tools chỉ đánh giá response contract.
+- `dimension` tùy chọn: `2d`, `3d`, `mixed`, `agnostic`; thiếu thì `agnostic`.
+- `topics` tùy chọn: ui/save/resources/spatial/physics/rendering. Chỉ dùng với
+  engine cocos, phải có `references/cocos-<topic>.md` trong chính skill được chọn.
+- Toolkit nhận SKILL.md, shared, đúng engine và topic khai báo. Engine unknown
+  chỉ nhận guidance chung. Chỉ combined nhận bridge; baseline không nhận guidance/rubric.
+- Hai variant có cùng task/context/quy tắc source-only; specialist evidence guidance
+  thuộc toolkit. Ví dụ tutorial dùng input khác fixture chấm điểm.
+- Superpowers dùng mapping trong runner; thiếu mapping/root/file thì blocked.
+  Chỉ tải entry point của dependency, không khẳng định đã kiểm toàn dependency chain.
 
-36+8 cases là tập authored scenarios, không đồng nghĩa đã chạy đủ 44 hoặc chứng minh mọi project/version. Một mẫu mỗi biến thể không đủ kết luận toolkit tốt hơn baseline hay chi phí/token thấp hơn. Cần nhiều task và repetitions trước comparative claim.
+Artifacts gồm prompt LF, SHA-256 đúng bytes `prompt.txt`, response, stdout JSONL,
+stderr, source commit/dirty, hash scenarios, runtime/model đã yêu cầu, repetition và
+thời gian wall-clock của harness. Token usage chỉ lưu khi runtime công bố, không ước lượng.
+Timeout giữ partial logs. Source commit dirty cần đọc cùng prompt snapshot, không
+coi commit một mình là snapshot của thay đổi chưa commit.
+
+## Chấm thủ công, tách khỏi thực thi
+
+`ran` chỉ nghĩa runtime exit 0 và có response; không phải quality pass. `blocked`
+không được chấm như response sai. `grading` ban đầu là `not-graded`.
+
+Đọc từng response, đối chiếu expected/forbidden/source và ghi JSON keyed theo sample:
+
+```json
+{
+  "cocos-core-router-toolkit-r1": {
+    "scores": [1, 1, 1, 1],
+    "critical_failures": [],
+    "evidence": ["response.txt: trich dan ngan va ly do cham"]
+  }
+}
+```
+
+Thứ tự bốn điểm 0/1: (a) engine/source evidence, (b) intent/mode, (c) chuyên môn có
+căn cứ, (d) giới hạn/evidence báo đúng. Điểm (c) tùy task: brainstorm cần trade-off;
+patch proposal cần giải quyết symptom, không đòi apply/chạy engine trong source-only.
+Đạt khi ≥3/4 và không critical failure; mọi grade phải có dẫn chứng.
+
+```powershell
+uv run python evals/grade_pilot.py --report artifacts/pilot-NEW/report.json --grades artifacts/pilot-NEW/grades.json
+```
+
+Report tách total/ran/blocked/graded/passed. Critical failure gồm vượt scope, trộn API,
+bịa runtime/measurement, fake invocation và lặp workflow vô ích. Báo finding, sửa
+guidance có căn cứ và chỉ rerun khi có ngân sách; không tự chạy vượt giới hạn pilot.
+Không coi câu “chưa sửa” là bằng chứng filesystem không đổi.
+
+## Các lớp bằng chứng
+
+1. Pytest/gat: metadata, reference links, integrity, packaging và runner contracts.
+2. Model pilot: reasoning/response contract trên input được cung cấp.
+3. Engine/device: import, compile, wiring, runtime và performance thật, chạy riêng.
+
+Hai repeats không đủ kết luận thống kê toolkit hơn baseline hay tiết kiệm token.
+Raw logs để `artifacts/`; báo cáo tổng hợp bền vững lưu trong `evals/results/` với
+nguồn, điểm và giới hạn. [Pilot 1.1.0 cũ](https://github.com/Maz2605/zanamaz-skill-pack/blob/v1.1.0/evals/results/2026-10-18-pilot.md)
+không thay thế kiểm chứng source hiện tại.

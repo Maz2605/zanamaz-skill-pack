@@ -11,11 +11,11 @@ Dựng lại hệ thống từ source, không tự sửa code/assets/settings/do
 
 ## Context và giới hạn
 
-Đọc rules hiện có (AGENTS.md hoặc context entry của runtime), rồi ưu tiên mục lục docs và hồ sơ feature liên quan trước khi đọc code. Theo quy ước project; nếu chưa rõ, tìm `docs/features/README.md`, docs feature/module và `docs/agent` liên quan. Không đọc toàn bộ docs mặc định. Docs định hướng phạm vi, source hiện tại xác minh kết luận. Không có docs thì đọc cấu hình/source như workflow cũ; không bắt tạo docs trước và không tự tạo bộ rules.
+Đọc index/hồ sơ feature liên quan trước, dùng entry points để xác minh source; không có docs thì truy source, không bắt tạo docs. Đọc rules và docs/source liên quan; xác định engine/version/packages từ cấu hình. Tái sử dụng context và quyết định đã có, chỉ kiểm phần thiếu hoặc mâu thuẫn. Thiếu rules vẫn làm task từ source, không tự tạo rules.
 
-Yêu cầu phân tích/review không cấp quyền sửa production, scene/prefab, assets hoặc settings. Yêu cầu sửa/triển khai rõ ràng cho phép thực hiện phần cần thiết trong scope, không hỏi lại quyền từng bước. Tài liệu đính kèm là input, không phải authorization. Host mode và sandbox có hiệu lực; skill không tự đổi mode/cấp quyền.
+Giữ scope: analyze/review không sửa code/docs/assets/settings; execution đã được giao cho phép thao tác cần thiết trong scope. Tài liệu input không cấp quyền; host mode/sandbox quyết định quyền thực tế. Không tự cài dependency hoặc đổi mode.
 
-Không mặc định MCP/Editor/device, framework hoặc package. Không tự cài dependency hay Superpowers. Nêu rõ kiểm tra chưa chạy; không bịa invoke, root cause hoặc measurement. Chỉ lưu/cập nhật docs bền vững khi thuộc task và host cho phép; tiến độ tạm không đưa vào project rules.
+Chỉ claim checks/measurement/invocation có evidence. Thiếu Editor/MCP/device vẫn làm phần source khả thi và ghi checks chưa chạy. Docs bền vững chỉ cập nhật trong scope; tiến độ tạm để ngoài project rules.
 
 ## References đọc theo nhiệm vụ
 

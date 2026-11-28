@@ -15,6 +15,6 @@
 | [review](review/SKILL.md) | Findings có vị trí và tác động | Read-only |
 | [test](test/SKILL.md) | Cases, scripts hoặc run/report | Theo test mode |
 
-Mỗi skill có reasoning chung, Unity, Cocos và Superpowers bridge. Chỉ đọc engine liên quan. Scope: gameplay/state, UI, save/data, async/event, resources, performance cơ bản và editor workflow. SDK ads/IAP, multiplayer, shader chuyên sâu, DOTS và Playable theo network chưa có hướng dẫn sâu.
+Mỗi skill có reasoning chung, Unity, Cocos và Superpowers bridge. Chỉ đọc engine và topic liên quan. Source ưu tiên Cocos Creator 3.8.8 cho 2D, 3D và mixed: transform/camera/picking, physics 2D/3D, UI/async, save, shared resources, animation/material và đọc profiler cơ bản. Unity giữ workflow và coverage hiện có. Cocos chỉ tập trung Creator 3.8.8; phiên bản khác ngoài phạm vi chuyên môn đợt này. SDK ads/IAP, multiplayer, custom render pipeline/shader chuyên sâu, DOTS và Playable theo network chưa có hướng dẫn sâu.
 
 Superpowers tùy chọn; không tự cài dependency hoặc bật Plan mode. Xem [cách dùng](../docs/usage.md), [rules](../templates/README.md), [evaluation](../evals/README.md).

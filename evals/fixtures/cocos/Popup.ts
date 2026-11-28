@@ -1,4 +1,4 @@
-// Source-only fixture for Creator 3.8; not a runnable project.
+// Source-only fixture for Creator 3.8.8; not a runnable project.
 import { _decorator, Component, EventTarget } from 'cc';
 const { ccclass } = _decorator;
 export const rewards = new EventTarget();

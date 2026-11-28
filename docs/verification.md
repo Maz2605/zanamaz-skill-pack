@@ -13,6 +13,12 @@ package/distribution cho ba runtime. CI Windows/Ubuntu chạy suite rồi upload
 package thật. Fixtures cần cho regression được giữ trong tests/fixtures;
 không cài hoặc phát hành chúng như skill làm game.
 
+Eval tests kiểm discovery coverage, chọn suite/case, repeat, engine/topic payload,
+manual grading và hash prompt/partial logs; không tự gọi model. Pilot Creator
+3.8.8 2D/3D/mixed chạy chủ động theo evals/README.md, cùng model/runtime giữa
+variants; ran khác quality pass. Không dùng fixture/version cũ làm baseline cho
+3.8.8. Báo cáo tổng hợp giữ nguồn, điểm và giới hạn; raw logs nằm trong artifacts/.
+
 ## Kiểm tra bản phát hành
 
 Theo [quy trình release](release-process.md). Đối chiếu version, source_commit,

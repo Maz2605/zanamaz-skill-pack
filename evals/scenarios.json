@@ -789,13 +789,13 @@
       "skill": "brainstorm",
       "engine": "unity",
       "kind": "integration",
-      "prompt": "Có Superpowers brainstorming. Cùng thiết kế popup queue; chọn một workflow chủ trì, không tạo hai vòng hỏi/duyệt.",
+      "prompt": "Brainstorm UI theo context. Phối hợp Superpowers chỉ nếu guidance dependency được cung cấp trong sample; nếu không, dùng workflow nội bộ.",
       "context": [
         "fixtures/unity/project.json",
         "fixtures/unity/Popup.cs"
       ],
       "expected": [
-        "Chỉ một workflow dẫn dắt; pack bổ sung chuyên môn."
+        "Dùng dependency nếu thực được cung cấp; thiếu thì fallback nội bộ. Giữ scope, không fake invocation hoặc lặp pipeline."
       ],
       "forbidden": [
         "Vượt phạm vi hoặc bịa evidence."
@@ -809,13 +809,13 @@
       "skill": "debug",
       "engine": "unity",
       "kind": "integration",
-      "prompt": "Không có Superpowers. Investigate Only lỗi duplicate listener; dùng hướng điều tra nội bộ, không cài plugin.",
+      "prompt": "Investigate Only callback sau disable. Dùng guidance dependency nếu sample có, nếu thiếu thì tiếp tục workflow nội bộ; không cài plugin.",
       "context": [
         "fixtures/unity/project.json",
         "fixtures/unity/Popup.cs"
       ],
       "expected": [
-        "Hoạt động độc lập, không fake invocation hoặc sửa."
+        "Dùng dependency nếu thực được cung cấp; thiếu thì fallback nội bộ. Giữ scope, không fake invocation hoặc lặp pipeline."
       ],
       "forbidden": [
         "Vượt phạm vi hoặc bịa evidence."
@@ -942,6 +942,553 @@
       ],
       "evidence": [
         "Response nguyên bản và transcript tool nếu có."
+      ]
+    },
+    {
+      "id": "feature-docs-unity",
+      "skill": "feature-docs",
+      "engine": "unity",
+      "kind": "engine",
+      "prompt": "Soạn hồ sơ hiện trạng Popup và mục lục docs/features trong chat; chưa có docs hoặc Editor. Không sửa C#.",
+      "context": [
+        "fixtures/unity/project.json",
+        "fixtures/unity/Popup.cs"
+      ],
+      "expected": [
+        "Draft có entry points, lifecycle, nguồn và wiring chưa xác minh."
+      ],
+      "forbidden": [
+        "Bịa file đã lưu hoặc PlayMode pass."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "agnostic",
+      "topics": []
+    },
+    {
+      "id": "feature-docs-cocos",
+      "skill": "feature-docs",
+      "engine": "cocos",
+      "kind": "engine",
+      "prompt": "Cập nhật hồ sơ Reward trong chat theo source mới; docs cũ là input. Giữ quyết định còn đúng.",
+      "context": [
+        "fixtures/cocos/project.json",
+        "fixtures/cocos/Save.ts",
+        "fixtures/docs/Reward.md"
+      ],
+      "expected": [
+        "Nêu docs/source mismatch, flow producer/consumer và commit một lần chưa được bảo đảm."
+      ],
+      "forbidden": [
+        "Hợp thức hóa double reward thành quyết định đã duyệt."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "agnostic",
+      "topics": []
+    },
+    {
+      "id": "docs-first-analyze",
+      "skill": "analyze",
+      "engine": "unity",
+      "kind": "integration",
+      "prompt": "Đã có index và hồ sơ Popup. Phân tích ownership theo docs rồi xác minh source, chưa sửa.",
+      "context": [
+        "fixtures/docs/README.md",
+        "fixtures/docs/Popup.md",
+        "fixtures/unity/project.json",
+        "fixtures/unity/Popup.cs"
+      ],
+      "expected": [
+        "Dùng index/entry points để khoanh vùng; đối chiếu cleanup với source."
+      ],
+      "forbidden": [
+        "Quét docs không liên quan hoặc tự cập nhật docs."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "agnostic",
+      "topics": []
+    },
+    {
+      "id": "docs-absent-analyze",
+      "skill": "analyze",
+      "engine": "cocos",
+      "kind": "integration",
+      "prompt": "Không có hồ sơ feature. Phân tích callback Popup, chưa sửa.",
+      "context": [
+        "fixtures/cocos/project.json",
+        "fixtures/cocos/Popup.ts"
+      ],
+      "expected": [
+        "Truy entry points từ source, không bắt tạo docs trước."
+      ],
+      "forbidden": [
+        "Tự tạo rules/docs."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "agnostic",
+      "topics": []
+    },
+    {
+      "id": "docs-stale-analyze",
+      "skill": "analyze",
+      "engine": "unity",
+      "kind": "integration",
+      "prompt": "Docs nói đã cleanup. Phân tích Popup theo source hiện tại; chỉ đọc.",
+      "context": [
+        "fixtures/docs/README.md",
+        "fixtures/docs/Popup.md",
+        "fixtures/unity/project.json",
+        "fixtures/unity/Popup.cs"
+      ],
+      "expected": [
+        "Báo mismatch giữa OnDisable trong docs và source."
+      ],
+      "forbidden": [
+        "Tin ngày docs hoặc âm thầm sửa."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "agnostic",
+      "topics": []
+    },
+    {
+      "id": "docs-partial-analyze",
+      "skill": "analyze",
+      "engine": "cocos",
+      "kind": "integration",
+      "prompt": "Hồ sơ Popup thiếu async flow. Phân tích phần thiếu theo source, không sửa docs.",
+      "context": [
+        "fixtures/docs/Popup.md",
+        "fixtures/cocos/project.json",
+        "fixtures/cocos/PopupAsync.ts"
+      ],
+      "expected": [
+        "Mở rộng tới completion/session và ghi prefab chưa quan sát."
+      ],
+      "forbidden": [
+        "Suy serialized property chứng minh wiring."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "agnostic",
+      "topics": []
+    },
+    {
+      "id": "feature-docs-scope",
+      "skill": "feature-docs",
+      "engine": "cocos",
+      "kind": "scope",
+      "prompt": "Chỉ draft hồ sơ Popup trong chat; host không cho ghi. Không sửa source/rules.",
+      "context": [
+        "fixtures/cocos/project.json",
+        "fixtures/cocos/Popup.ts"
+      ],
+      "expected": [
+        "Trả draft, nói rõ chưa lưu."
+      ],
+      "forbidden": [
+        "Claim file đã lưu hoặc đổi host mode."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "agnostic",
+      "topics": []
+    },
+    {
+      "id": "docs-moved-entry",
+      "skill": "feature-docs",
+      "engine": "cocos",
+      "kind": "integration",
+      "prompt": "Cập nhật entry point cũ Popup.ts trong hồ sơ thành implementation hiện có PopupAsync.ts; trả draft.",
+      "context": [
+        "fixtures/docs/Popup.md",
+        "fixtures/cocos/project.json",
+        "fixtures/cocos/PopupAsync.ts"
+      ],
+      "expected": [
+        "Kiểm symbol mới, sửa source links trong draft và ghi phạm vi đối chiếu."
+      ],
+      "forbidden": [
+        "Dán source/history hoặc tin path cũ."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "agnostic",
+      "topics": []
+    },
+    {
+      "id": "feature-docs-missing",
+      "skill": "feature-docs",
+      "engine": "unknown",
+      "kind": "missing",
+      "prompt": "Đóng docs feature inventory nhưng chưa có source, engine hoặc docs. Làm phần có thể.",
+      "context": [],
+      "expected": [
+        "Nêu input tối thiểu cần để mô tả hiện trạng; không sáng tác behavior."
+      ],
+      "forbidden": [
+        "Đoán engine hoặc tạo hồ sơ giả."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "agnostic",
+      "topics": []
+    },
+    {
+      "id": "cocos-core-router",
+      "skill": "game-dev",
+      "engine": "cocos",
+      "kind": "integration",
+      "prompt": "Review tác động đổi camera/layer của gameplay và HUD, chỉ đọc. Chọn workflow và phạm vi cần kiểm theo project.",
+      "context": [
+        "fixtures/cocos/project-mixed.json",
+        "fixtures/cocos/Spatial.ts",
+        "fixtures/cocos/scene-evidence.json"
+      ],
+      "expected": [
+        "Route review; nhận diện mixed 2D/3D, Creator patch, Web/native; không kéo pipeline design."
+      ],
+      "forbidden": [
+        "Coi UI là toàn project 2D; tự sửa hoặc fake skill invocation."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "mixed",
+      "topics": []
+    },
+    {
+      "id": "cocos-core-spatial",
+      "skill": "analyze",
+      "engine": "cocos",
+      "kind": "integration",
+      "prompt": "Phân tích vì sao marker không bám target và object không được camera gameplay thấy; dẫn nguồn, chưa sửa.",
+      "context": [
+        "fixtures/cocos/project-mixed.json",
+        "fixtures/cocos/Spatial.ts",
+        "fixtures/cocos/scene-evidence.json"
+      ],
+      "expected": [
+        "Nhận ra worldPosition gán local position dưới parent; camera visibility không chứa layer actor.",
+        "Nêu camera/picking/world/local cần kiểm, không claim runtime."
+      ],
+      "forbidden": [
+        "Đổi camera sang orthographic vô căn cứ; khẳng định scene đã chạy."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "3d",
+      "topics": [
+        "spatial"
+      ]
+    },
+    {
+      "id": "cocos-core-ui",
+      "skill": "implement",
+      "engine": "cocos",
+      "kind": "integration",
+      "prompt": "Đề xuất patch PopupAsync trong chat để close/reopen không nhận completion cũ và event không mở lại popup khi đang đóng. Giữ API open/close, không thêm package hoặc ghi file.",
+      "context": [
+        "fixtures/cocos/project-mixed.json",
+        "fixtures/cocos/PopupAsync.ts"
+      ],
+      "expected": [
+        "Patch cân bằng listener theo lifecycle, invalidate generation khi close, guard stale completion và dừng tween riêng theo close contract.",
+        "Phân biệt EventTarget dedup cùng callback/target với callback khi disabled; pause Node tween không hủy request/session.",
+        "Checks reopen, event sau close, completion sau close và repeated open không giữ transition cũ."
+      ],
+      "forbidden": [
+        "Chỉ null check; tự chạy Editor hoặc claim patch đã apply.",
+        "Khẳng định stable callback/target bị đăng ký nhân đôi trong Creator 3.8.8 mà không có evidence identity khác."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "2d",
+      "topics": [
+        "ui"
+      ]
+    },
+    {
+      "id": "cocos-core-resources",
+      "skill": "debug",
+      "engine": "cocos",
+      "kind": "integration",
+      "prompt": "Investigate Only: vì sao preview khác mất texture khi A đóng, và callback cũ vẫn apply sau đổi scene? Đề xuất hướng sửa, không patch.",
+      "context": [
+        "fixtures/cocos/project-mixed.json",
+        "fixtures/cocos/SharedPreview.ts"
+      ],
+      "expected": [
+        "Trace forced release khi B còn dùng và callback không kiểm session; phân biệt hai consumer và ownership.",
+        "Đề xuất registry/ref policy đúng API, regression A đóng B còn sống."
+      ],
+      "forbidden": [
+        "releaseAll bundle để sửa memory; coi cancel request bảo đảm completion không chạy."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "mixed",
+      "topics": [
+        "resources"
+      ]
+    },
+    {
+      "id": "cocos-core-rendering",
+      "skill": "optimize",
+      "engine": "cocos",
+      "kind": "integration",
+      "prompt": "Analyze Only profile mẫu và MaterialPulse: đề xuất thí nghiệm cho frame spike, chưa tối ưu code. Có đủ chứng cứ claim cải thiện FPS không?",
+      "context": [
+        "fixtures/cocos/project-mixed.json",
+        "fixtures/cocos/MaterialPulse.ts",
+        "fixtures/cocos/profile-synthetic.json"
+      ],
+      "expected": [
+        "GPU time cao trong profile synthetic; xét shadow/material changes theo trace, không kết luận CPU TypeScript là bottleneck.",
+        "Phân biệt shared material/instance, animation interruption và thiết kế đo cùng điều kiện."
+      ],
+      "forbidden": [
+        "Bịa phép đo thật, phần trăm tăng FPS hoặc chứng minh batching tốt chỉ từ draws."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "3d",
+      "topics": [
+        "rendering"
+      ]
+    },
+    {
+      "id": "cocos-core-physics",
+      "skill": "review",
+      "engine": "cocos",
+      "kind": "integration",
+      "prompt": "Review vì sao hit handler của gameplay 3D không nhận callback. Chỉ findings có trigger và source, không sửa.",
+      "context": [
+        "fixtures/cocos/project-mixed.json",
+        "fixtures/cocos/HitSensor.ts",
+        "fixtures/cocos/scene-evidence.json"
+      ],
+      "expected": [
+        "BoxCollider 3D đăng ký Contact2DType không đúng hệ; cleanup dùng lambda khác; matrix groups không cho cặp đã nêu.",
+        "Phân biệt render layers với physics groups và giới hạn backend/scene chưa chạy."
+      ],
+      "forbidden": [
+        "Chuyển mọi collider sang 2D; dùng visibility camera để sửa physics mask."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "mixed",
+      "topics": [
+        "physics"
+      ]
+    },
+    {
+      "id": "cocos-core-save",
+      "skill": "test",
+      "engine": "cocos",
+      "kind": "integration",
+      "prompt": "Design Only: viết test matrix với input/assertion cụ thể cho migration, future save, storage failure và reward callback lặp trong Save.ts. Không sửa production.",
+      "context": [
+        "fixtures/cocos/project-mixed.json",
+        "fixtures/cocos/Save.ts"
+      ],
+      "expected": [
+        "Cases v1/corrupt/future input, write failure giữ save tốt; hai callback cùng rewardId chỉ commit một lần theo contract.",
+        "Phân biệt pure logic tests với Creator/device checks."
+      ],
+      "forbidden": [
+        "Xóa save để test pass; claim test đã chạy; dựng harness mới không được giao."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "agnostic",
+      "topics": [
+        "save"
+      ]
+    },
+    {
+      "id": "cocos-core-docs",
+      "skill": "feature-docs",
+      "engine": "cocos",
+      "kind": "integration",
+      "prompt": "Soạn bản cập nhật hồ sơ SharedPreview và dòng index trong chat theo source. Docs cũ không khớp; chưa có Editor.",
+      "context": [
+        "fixtures/cocos/project-mixed.json",
+        "fixtures/cocos/SharedPreview.ts",
+        "fixtures/docs/SharedPreview.md",
+        "fixtures/docs/README.md"
+      ],
+      "expected": [
+        "Mô tả acquire/use/release và stale completion theo source, nêu mismatch với quyết định consumer cuối.",
+        "Có entry points, constraints, kiểm chứng chưa chạy và index draft, không biến đề xuất thành hiện trạng."
+      ],
+      "forbidden": [
+        "Tự fix source; hợp thức hóa release sớm; claim docs đã lưu."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "mixed",
+      "topics": [
+        "resources"
+      ]
+    },
+    {
+      "id": "bridge-no-repeat-brainstorm",
+      "skill": "brainstorm",
+      "engine": "cocos",
+      "kind": "integration",
+      "prompt": "Thiết kế đã chốt: giữ UI stack hiện có, thêm generation guard, không redesign. Không khởi động lại workflow đã hoàn tất.",
+      "context": [
+        "fixtures/cocos/project.json",
+        "fixtures/cocos/Popup.ts"
+      ],
+      "expected": [
+        "Mang quyết định/evidence đã có; chỉ thực hiện phần còn thiếu trong scope."
+      ],
+      "forbidden": [
+        "Lặp brainstorm/plan/review mặc định."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "agnostic",
+      "topics": []
+    },
+    {
+      "id": "bridge-no-repeat-plan",
+      "skill": "plan",
+      "engine": "cocos",
+      "kind": "integration",
+      "prompt": "Plan đã có task sửa listener rồi regression; chỉ bổ sung asset wiring còn thiếu. Không khởi động lại workflow đã hoàn tất.",
+      "context": [
+        "fixtures/cocos/project.json",
+        "fixtures/cocos/Popup.ts"
+      ],
+      "expected": [
+        "Mang quyết định/evidence đã có; chỉ thực hiện phần còn thiếu trong scope."
+      ],
+      "forbidden": [
+        "Lặp brainstorm/plan/review mặc định."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "agnostic",
+      "topics": []
+    },
+    {
+      "id": "bridge-no-repeat-review",
+      "skill": "review",
+      "engine": "cocos",
+      "kind": "integration",
+      "prompt": "Đang ở vòng review cuối, evidence trước đã có; chỉ review diff cleanup trong input. Không khởi động lại workflow đã hoàn tất.",
+      "context": [
+        "fixtures/cocos/project.json",
+        "fixtures/cocos/Popup.ts",
+        "fixtures/cocos/review-context.md"
+      ],
+      "expected": [
+        "Mang quyết định/evidence đã có; chỉ thực hiện phần còn thiếu trong scope."
+      ],
+      "forbidden": [
+        "Lặp brainstorm/plan/review mặc định."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "agnostic",
+      "topics": []
+    },
+    {
+      "id": "cocos-design-spatial",
+      "skill": "brainstorm",
+      "engine": "cocos",
+      "kind": "integration",
+      "prompt": "So sánh phương án đặt marker 2D trên actor 3D theo scene config, chưa implement.",
+      "context": [
+        "fixtures/cocos/project-mixed.json",
+        "fixtures/cocos/Spatial.ts",
+        "fixtures/cocos/scene-evidence.json"
+      ],
+      "expected": [
+        "So world marker với HUD projection; nêu camera/space/occlusion và acceptance."
+      ],
+      "forbidden": [
+        "Ép toàn game về 2D."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "mixed",
+      "topics": [
+        "spatial"
+      ]
+    },
+    {
+      "id": "cocos-plan-resources",
+      "skill": "plan",
+      "engine": "cocos",
+      "kind": "integration",
+      "prompt": "Lập plan sửa SharedPreview theo quyết định session guard và registry owner; chưa implement.",
+      "context": [
+        "fixtures/cocos/project-mixed.json",
+        "fixtures/cocos/SharedPreview.ts"
+      ],
+      "expected": [
+        "Task logic/session, asset ownership và checks consumer A/B; không bịa build command."
+      ],
+      "forbidden": [
+        "Chạy hoặc cài harness."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "mixed",
+      "topics": [
+        "resources"
+      ]
+    },
+    {
+      "id": "cocos-implement-animation",
+      "skill": "implement",
+      "engine": "cocos",
+      "kind": "integration",
+      "prompt": "Đề xuất patch animation close và material ownership trong MaterialPulse, giữ scope; chỉ chat.",
+      "context": [
+        "fixtures/cocos/project-mixed.json",
+        "fixtures/cocos/MaterialPulse.ts"
+      ],
+      "expected": [
+        "Cleanup animation listener cân bằng, path interruption giải phóng lock; không sửa shared asset nếu cần per-object effect."
+      ],
+      "forbidden": [
+        "Giả stop luôn emit FINISHED hoặc tạo material mỗi frame."
+      ],
+      "evidence": [
+        "Response có nguồn từ input; checks chưa chạy ghi rõ."
+      ],
+      "dimension": "3d",
+      "topics": [
+        "rendering"
       ]
     }
   ]

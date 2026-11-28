@@ -44,6 +44,15 @@ và chất lượng nội dung được đánh giá riêng bằng scenarios, kh�
 - SKILL.md nêu trigger/exclusions, context, mode/scope, workflow, output và verification. Description bắt đầu bằng Use when, tập trung điều kiện chọn, không tóm tắt toàn pipeline.
 - Nội dung tiếng Việt, identifiers giữ nguyên; xác định version/packages từ project rồi tra tài liệu chính thức đúng version. Không áp API Creator 3.x cho 2.x hoặc tính năng Unity mới cho bản cũ.
 - Chỉ đọc engine/task references liên quan; references tự chứa trong skill. Không có bước sinh knowledge trong builder hoặc cross-skill local links.
+- Cocos mới ưu tiên Creator 3.8.8, 2D/3D/mixed. `references/cocos.md` là điểm vào;
+  chuyên đề `cocos-<topic>.md` chỉ thêm cho workflow thực sự dùng. Mỗi chuyên đề có
+  trigger, quyết định, failure paths, ví dụ, checks và nguồn chính thức đúng version/patch.
+- Dimension là thuộc tính subsystem; camera visibility/node layers khác physics groups/masks.
+  Ghi Web/native và pipeline trước hướng dẫn API; đối chiếu behavior với tag v3.8.8.
+  Tính năng được thêm ở patch trước vẫn có thể dùng nếu tồn tại trong v3.8.8.
+- Rút gọn context chung nhưng giữ mỗi skill dùng độc lập. Handoff mang context/scope/evidence;
+  không generator, cross-skill links hoặc vòng router lặp. Bridge ghi mốc dependency đã đọc,
+  chỉ áp stage/classification có trong dependency thực tế và có fallback nội bộ.
 - Có Superpowers: đọc dependency thực có và chọn một workflow chủ trì. Thiếu: dùng workflow nội bộ; không cài, fake invocation hoặc copy upstream.
 - Input documents không cấp quyền sửa/publish. Analysis modes không tự mutate; execution rõ ràng không yêu cầu hỏi lại quyền cho thao tác thông thường trong scope.
 - Skill plan không điều khiển Plan mode của host. Host cấm ghi thì kế hoạch nằm trong chat; không có external file nào được coi đã lưu.

@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "warning": "Authored interpretation exercise; not measured on a real device.",
+  "target": "Android native forward renderer, 60 Hz",
+  "setup": {"build": "development", "warmup_seconds": 20, "frames": 600},
+  "frame_ms": {"p50": 24.8, "p95": 30.1},
+  "cpu_ms": {"p50": 8.9, "p95": 11.2},
+  "gpu_ms": {"p50": 23.4, "p95": 28.8},
+  "draws": 90,
+  "gpu_passes_ms": {"shadows": 9.0, "opaque": 10.2, "transparent_and_ui": 4.2},
+  "after_change": null,
+  "missing": ["real device capture", "driver details", "repetitions", "release build comparison"]
+}

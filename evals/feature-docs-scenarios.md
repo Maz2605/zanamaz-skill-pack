@@ -1,6 +1,11 @@
 # Scenarios — feature docs và analyze đọc docs trước
 
-Các case bổ sung để review hành vi; chưa chạy model pilot. Packaging tests không chứng minh agent tuân thủ.
+Tám case dưới đây đã chuyển vào [scenarios.json](scenarios.json) với ID
+feature-docs-unity, feature-docs-cocos, docs-first-analyze, docs-absent-analyze,
+docs-stale-analyze, docs-partial-analyze, feature-docs-scope và docs-moved-entry.
+Thêm feature-docs-missing để coverage theo catalog. Bảng này là bản đọc nhanh;
+runner dùng JSON làm nguồn chính. Xem báo cáo pilot để biết case thực sự đã chạy;
+packaging tests không chứng minh agent tuân thủ.
 
 | Case | Input | Kết quả mong đợi | Không được làm |
 |---|---|---|---|

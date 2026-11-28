@@ -10,6 +10,16 @@ Ví dụ: “Analyze luồng load level và release tài nguyên, chưa sửa”
 
 ## Context và rules
 
+Source ưu tiên Creator 3.8.8 cho cả 2D/3D/mixed. Xác định patch, dimension theo subsystem,
+camera/visibility, physics backend/groups, render pipeline và Web/native từ project.
+Một Canvas không chứng minh toàn game là 2D. Unity giữ coverage hiện có; 2.x không
+nhận API 3.8 mặc định. Chuyên đề Cocos được link trong references/cocos.md của từng
+skill; chỉ đọc khi task đi qua boundary đó.
+
+Router chuyển context/scope/decisions/evidence sang workflow nhận. Bước sau chỉ xác
+minh phần thiếu hoặc mâu thuẫn, không thu thập lại toàn bộ project. Superpowers bridge
+có mốc đối chiếu; classification/stage phải lấy từ dependency thực có, không áp từ bản khác.
+
 AGENTS.md là entry ngắn, docs/agent giữ project-context, architecture và conventions. Thiếu rules thì đọc config/source và chỉ hỏi context có tác động lớn chưa xác định. Không tự tạo rules để làm task.
 
 Xem templates/README.md. Không thêm verification vào rules; skill chọn checks phù hợp. Không tự ghi quyết định lâu dài từ tiến độ tạm hoặc ghi đè rules khi update template.

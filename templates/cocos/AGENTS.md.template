@@ -12,11 +12,16 @@ Ghép các quy tắc thiết yếu dưới đây vào AGENTS.md; điền thông 
 
 ## Bổ sung project-context.md
 
-- Phiên bản Creator và file metadata/cấu hình làm căn cứ: REPLACE.
+- Mục tiêu Creator: **3.8.8**; xác nhận bằng metadata/cấu hình project: REPLACE. Nếu khác, báo ngoài phạm vi thay vì áp API tự động.
+- Dimension theo subsystem: 2D / 3D / mixed, kèm component/config làm căn cứ: REPLACE. Có UI không có nghĩa cả project là 2D.
+- Camera/projection, viewport, node layers và camera visibility: REPLACE.
+- Physics backend 2D/3D, collision groups/masks và nguồn cấu hình: REPLACE; không gộp với render layers.
+- Render pipeline và material/animation conventions: REPLACE theo cấu hình thực tế.
 - Dependencies và lockfile hiện có: REPLACE.
 - TypeScript configuration và quy tắc cấu hình được engine sinh: REPLACE.
 - Source, scenes, prefabs, resources/bundles và extensions: REPLACE bằng đường dẫn thực tế.
 - Target platforms và nguồn cấu hình: REPLACE.
+- Phân biệt Web preview với Web build và Android/iOS native; công cụ thu profile/kiểm chứng hiện có: REPLACE.
 
 ## Bổ sung architecture.md
 
