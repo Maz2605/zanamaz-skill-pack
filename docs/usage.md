@@ -1,6 +1,6 @@
 # Dùng Game Dev Skills
 
-Source hiện tại cung cấp 10 skill cho Unity C# và Cocos Creator TypeScript; bản phát hành 1.1.0 có 9. Pack không cấp quyền filesystem hoặc cung cấp engine runtime. Cài theo installation guide và đọc giới hạn kiểm chứng trong release notes.
+Bản 1.2.0 cung cấp 10 skill cho Unity C# và Cocos Creator TypeScript. Pack không cấp quyền filesystem hoặc cung cấp engine runtime. Cài theo installation guide và đọc giới hạn kiểm chứng trong release notes.
 
 ## Chọn cách gọi
 

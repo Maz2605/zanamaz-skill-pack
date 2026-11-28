@@ -39,7 +39,7 @@ và chất lượng nội dung được đánh giá riêng bằng scenarios, kh�
 
 ## Authoring Game Dev Skills v1
 
-- 10 entry points hiện tại: game-dev, brainstorm (gồm design), analyze, feature-docs, plan, implement, debug, optimize, review, test. Bản phát hành 1.1.0 có 9 entry points.
+- 10 entry points trong bản 1.2.0: game-dev, brainstorm (gồm design), analyze, feature-docs, plan, implement, debug, optimize, review, test.
 - Mỗi skill có references/shared.md, unity.md, cocos.md, superpowers.md. References chứa reasoning, decision points, ví dụ và cách xác minh theo workflow; không chỉ liệt kê API.
 - SKILL.md nêu trigger/exclusions, context, mode/scope, workflow, output và verification. Description bắt đầu bằng Use when, tập trung điều kiện chọn, không tóm tắt toàn pipeline.
 - Nội dung tiếng Việt, identifiers giữ nguyên; xác định version/packages từ project rồi tra tài liệu chính thức đúng version. Không áp API Creator 3.x cho 2.x hoặc tính năng Unity mới cho bản cũ.

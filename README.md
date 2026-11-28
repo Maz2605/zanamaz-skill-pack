@@ -8,7 +8,7 @@ Base project cho thư viện skill dùng chung với **Codex, Claude Code và Ge
 Một nguồn nội dung trong `skills/`, các package và catalog được sinh tự động.
 Tên package Python/plugin hiện tại là `game-agent-toolkit`; CLI là `gat`.
 
-**Source hiện tại gồm 10 skill chuyên môn** (bản phát hành 1.1.0 gồm 9). Ưu tiên Cocos
+**Bản 1.2.0 gồm 10 skill chuyên môn**. Ưu tiên Cocos
 Creator 3.8.8 TypeScript cho 2D, 3D và mixed; Unity C# giữ hỗ trợ workflow hiện có:
 [catalog](skills/README.md), [cách dùng](docs/usage.md).
 Fixture chỉ kiểm tra đóng gói; không phát hành fixture như bộ skill làm game. Chưa chọn license nguồn mở.
@@ -48,7 +48,7 @@ build thật sẽ báo lỗi. `dist/packages` chứa ba package và ZIP;
 
 Cài package vào runtime phù hợp, mở project game rồi yêu cầu agent thực hiện task.
 Rules của game được áp dụng riêng từ templates; không copy toàn bộ toolkit vào game.
-Chọn game-dev hoặc gọi trực tiếp theo catalog. Xem [release notes 1.1.0](docs/releases/1.1.0.md)
+Chọn game-dev hoặc gọi trực tiếp theo catalog. Xem [release notes 1.2.0](docs/releases/1.2.0.md)
 và giới hạn kiểm chứng; phiên bản phát hành không phải chứng nhận Editor/device hoặc tiết kiệm token.
 
 Codex có thể dùng trực tiếp source checkout qua `.agents/plugins/marketplace.json`.

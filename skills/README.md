@@ -1,6 +1,6 @@
 # Game Dev Skills — catalog v1
 
-10 entry points hiện tại cho Unity C# và Cocos Creator TypeScript (1.1.0 phát hành 9; source bổ sung feature-docs). README này không đóng gói; gọi mỗi skill theo tên/namespace runtime hiển thị. Xem release notes để biết giới hạn kiểm chứng.
+10 entry points trong bản 1.2.0 cho Unity C# và Cocos Creator TypeScript, gồm feature-docs. README này không đóng gói; gọi mỗi skill theo tên/namespace runtime hiển thị. Xem release notes để biết giới hạn kiểm chứng.
 
 | Skill | Kết quả | Mutation |
 |---|---|---|

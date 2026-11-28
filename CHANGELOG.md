@@ -2,11 +2,13 @@
 
 ## Unreleased
 
+## 1.2.0 — 2026-11-28
+
 - Ưu tiên Creator 3.8.8 cho 2D/3D/mixed; thêm reference theo task về camera/transform,
   physics, UI/async, resources, save và animation/material/profiling.
 - Eval chọn mọi case, suite và repeat; topic payload theo engine, manual grading tách
   khỏi trạng thái chạy. Đồng bộ feature-docs coverage, fixtures đa chủ đề và bridge.
-- Giữ 10 skill, version và builder byte-preserving; chưa chứng nhận Editor/device hoặc native invocation.
+- Phát hành 10 skill với builder byte-preserving; chưa chứng nhận Editor/device hoặc native invocation.
 - Pilot source-only Creator 3.8.8: 32 response baseline/toolkit được chấm; một mẫu
   toolkit mất điểm cục bộ về listener dedup, đã bổ sung guidance và ghi giới hạn chưa rerun.
 
